@@ -12,6 +12,7 @@
 training:
   id: ATS142
   title: 'Podman Fundamentals: Meet Podman'
+  maturity: alpha
   description: What Podman is, how to install it on Linux, macOS and Windows, and a first look at a rootless
     Podman setup.
 modules:
@@ -84,6 +85,13 @@ modules:
     tags:
     - podman
     - podman-install
+    resources:
+    - name: Podman installation instructions
+      url: https://podman.io/docs/installation
+    - name: podman-run(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+    - name: Podman rootless tutorial
+      url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
   - type: reading
     title: Install Podman And Run A Rootless Container — Solution
     path: sections/section-010/module-20/labs/lab-01/solution.md
@@ -125,6 +133,15 @@ modules:
     tags:
     - podman
     - podman-info
+    resources:
+    - name: podman-version(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-version.1.html
+    - name: podman-info(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-info.1.html
+    - name: containers-registries.conf(5)
+      url: https://github.com/containers/image/blob/main/docs/containers-registries.conf.5.md
+    - name: containers-storage.conf(5)
+      url: https://github.com/containers/storage/blob/main/docs/containers-storage.conf.5.md
   - type: reading
     title: Record The Podman Version, Store And Registries — Solution
     path: sections/section-010/module-30/labs/lab-01/solution.md
