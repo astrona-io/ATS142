@@ -1,0 +1,166 @@
+# Knowledge check. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-final
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats142-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a container image is.
+  source_readings:
+  - sections/section-010/module-10/course-010-containers-and-images.md
+  prompt: What is the difference between an image and a container?
+  options:
+  - id: a
+    text: They are two names for the same thing.
+    explanation: They are different objects with different commands.
+  - id: b
+    text: An image holds the files of a program; a container is a running or stopped copy made from it.
+    explanation: Correct.
+  - id: c
+    text: An image is a running process; a container is a file on disk.
+    explanation: It is the other way round.
+  correct_option: b
+  explanation: podman images lists images; podman ps -a lists containers made from them.
+- id: ats142-final-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why Podman needs no daemon.
+  source_readings:
+  - sections/section-010/module-10/course-020-no-daemon-no-root.md
+  prompt: You start a container with Podman and then close your terminal session. Which process keeps watching the container?
+  options:
+  - id: a
+    text: the Podman daemon
+    explanation: Podman has no daemon.
+  - id: b
+    text: the podman command that started it
+    explanation: podman exits after starting the container.
+  - id: c
+    text: conmon, the container monitor started for that container
+    explanation: Correct.
+  correct_option: c
+  explanation: Each container has its own conmon; the podman command exits after the start.
+- id: ats142-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain rootless containers.
+  source_readings:
+  - sections/section-010/module-10/course-020-no-daemon-no-root.md
+  prompt: What does rootless mean for a Podman container?
+  options:
+  - id: a
+    text: A normal user starts and owns the container, without root rights on the host.
+    explanation: Correct.
+  - id: b
+    text: The container has no root user inside.
+    explanation: Root inside the container is mapped to the normal user outside.
+  - id: c
+    text: The container cannot write files.
+    explanation: Rootless containers can write to their own files.
+  correct_option: a
+  explanation: Root inside a rootless container maps to the normal user on the host through a user namespace.
+- id: ats142-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain Podman on macOS and Windows.
+  source_readings:
+  - sections/section-010/module-10/course-030-podman-on-every-system.md
+  - sections/section-010/module-20/course-020-other-systems.md
+  prompt: On macOS, where do containers run?
+  options:
+  - id: a
+    text: On a cloud server of the Podman project.
+    explanation: podman machine runs locally.
+  - id: b
+    text: In a Linux virtual machine that podman machine manages.
+    explanation: Correct.
+  - id: c
+    text: Directly on the macOS kernel.
+    explanation: Containers need a Linux kernel.
+  correct_option: b
+  explanation: podman machine init and podman machine start create and boot the local Linux virtual machine.
+- id: ats142-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install Podman on Fedora.
+  source_readings:
+  - sections/section-010/module-20/course-010-install-on-fedora.md
+  prompt: Which step of setting up Podman on Fedora needs sudo?
+  options:
+  - id: a
+    text: Running a container.
+    explanation: Rootless Podman runs containers without sudo.
+  - id: b
+    text: Reading podman info.
+    explanation: podman info works as a normal user.
+  - id: c
+    text: Installing the package with dnf.
+    explanation: Correct.
+  correct_option: c
+  explanation: Only the install writes to system folders.
+- id: ats142-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Check the rootless setup.
+  source_readings:
+  - sections/section-010/module-20/course-010-install-on-fedora.md
+  prompt: '`podman run` as a new user fails with an error about missing ID ranges. What do you check first?'
+  options:
+  - id: a
+    text: The lines for that user in /etc/subuid and /etc/subgid.
+    explanation: Correct.
+  - id: b
+    text: Whether SELinux is enforcing.
+    explanation: SELinux does not cause ID range errors.
+  - id: c
+    text: Whether the Podman daemon runs.
+    explanation: There is no daemon.
+  correct_option: a
+  explanation: Rootless containers need a range of extra user and group IDs for each user.
+- id: ats142-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the storage folder.
+  source_readings:
+  - sections/section-010/module-30/course-010-version-and-info.md
+  prompt: Which command prints the folder of your own container store?
+  options:
+  - id: a
+    text: podman version
+    explanation: This prints the version report.
+  - id: b
+    text: podman info --format '{{.Store.GraphRoot}}'
+    explanation: Correct.
+  - id: c
+    text: sudo podman info --format '{{.Store.GraphRoot}}'
+    explanation: This prints root's store.
+  correct_option: b
+  explanation: GraphRoot is the main folder of the store.
+- id: ats142-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Clean up containers and images.
+  source_readings:
+  - sections/section-010/module-30/course-020-pull-run-and-clean-up.md
+  prompt: In which order do you remove a stopped container and its image?
+  options:
+  - id: a
+    text: podman rmi the image, then podman rm the container.
+    explanation: podman rmi fails while a container uses the image.
+  - id: b
+    text: podman logs, then podman rm.
+    explanation: podman logs only reads output.
+  - id: c
+    text: podman rm the container, then podman rmi the image.
+    explanation: Correct.
+  correct_option: c
+  explanation: An image in use cannot be removed.

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" width="860" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">A daemon-based tool and Podman</title>
+  <desc id="desc">Left: the client sends every request to one daemon that runs as root, and every container is a child of that daemon. Right: the podman command starts the runtime crun and conmon for each container and then exits; each container has its own conmon and nothing else stays running.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; }
+    .box, .ask, .ok, .drop, .blue { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .small { font-size: 12px; fill: #52606d; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <text x="200" y="30" text-anchor="middle" class="label">With a daemon</text>
+  <text x="640" y="30" text-anchor="middle" class="label">With Podman (no daemon)</text>
+  <path d="M430 20 V360" stroke="#d5dae1" stroke-width="1"/>
+
+  <rect class="box" x="120" y="50" width="160" height="50" rx="8"/>
+  <text x="200" y="80" text-anchor="middle" class="code">client command</text>
+  <path class="line" d="M200 100 V140" marker-end="url(#arrow)"/>
+  <text x="210" y="125" class="small">request</text>
+  <rect class="drop" x="100" y="142" width="200" height="60" rx="8"/>
+  <text x="200" y="167" text-anchor="middle" class="strong">daemon</text>
+  <text x="200" y="188" text-anchor="middle" class="small">always running, as root</text>
+  <path class="line" d="M160 202 L90 262" marker-end="url(#arrow)"/>
+  <path class="line" d="M200 202 V262" marker-end="url(#arrow)"/>
+  <path class="line" d="M240 202 L310 262" marker-end="url(#arrow)"/>
+  <rect class="box" x="30" y="264" width="110" height="44" rx="8"/><text x="85" y="291" text-anchor="middle">container</text>
+  <rect class="box" x="145" y="264" width="110" height="44" rx="8"/><text x="200" y="291" text-anchor="middle">container</text>
+  <rect class="box" x="260" y="264" width="110" height="44" rx="8"/><text x="315" y="291" text-anchor="middle">container</text>
+  <text x="200" y="340" text-anchor="middle" class="small">daemon stops: every container is affected</text>
+
+  <rect class="ok" x="560" y="50" width="160" height="50" rx="8"/>
+  <text x="640" y="72" text-anchor="middle" class="code">podman run</text>
+  <text x="640" y="91" text-anchor="middle" class="small">exits when started</text>
+  <path class="okline" d="M600 100 L530 140" marker-end="url(#arrowok)"/>
+  <path class="okline" d="M680 100 L750 140" marker-end="url(#arrowok)"/>
+  <rect class="blue" x="455" y="142" width="150" height="50" rx="8"/>
+  <text x="530" y="164" text-anchor="middle" class="code">crun</text>
+  <text x="530" y="183" text-anchor="middle" class="small">creates, then exits</text>
+  <rect class="blue" x="675" y="142" width="150" height="50" rx="8"/>
+  <text x="750" y="164" text-anchor="middle" class="code">conmon</text>
+  <text x="750" y="183" text-anchor="middle" class="small">stays, keeps logs</text>
+  <path class="line" d="M530 192 L620 262" marker-end="url(#arrow)"/>
+  <path class="line" d="M750 192 L670 262" stroke-dasharray="4 3"/>
+  <rect class="ok" x="565" y="264" width="150" height="44" rx="8"/><text x="640" y="291" text-anchor="middle">container</text>
+  <text x="640" y="340" text-anchor="middle" class="small">one conmon per container, run as your own user</text>
+</svg>
