@@ -1,0 +1,168 @@
+# Knowledge check for module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-010-02
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-010/module-20
+  title: Install Podman
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats142-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install Podman on Fedora.
+  source_readings:
+  - sections/section-010/module-20/course-010-install-on-fedora.md
+  prompt: You need Podman on a fresh Fedora machine. Which command installs it?
+  options:
+  - id: a
+    text: sudo dnf install -y podman
+    explanation: Correct. dnf is the Fedora package manager, and installing needs root rights.
+  - id: b
+    text: podman install
+    explanation: There is no such command, and the podman command does not exist yet.
+  - id: c
+    text: sudo apt-get install -y podman
+    explanation: apt-get is the package manager of Debian and Ubuntu, not Fedora.
+  correct_option: a
+  explanation: On Fedora, `sudo dnf install -y podman` installs Podman and the packages it depends on.
+- id: ats142-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the programs installed with Podman.
+  source_readings:
+  - sections/section-010/module-20/course-010-install-on-fedora.md
+  prompt: Which installed program asks the Linux kernel to create the container?
+  options:
+  - id: a
+    text: aardvark-dns
+    explanation: aardvark-dns answers name lookups inside container networks.
+  - id: b
+    text: crun
+    explanation: Correct. crun is the container runtime.
+  - id: c
+    text: netavark
+    explanation: netavark creates container networks.
+  correct_option: b
+  explanation: crun is the runtime that creates the container; conmon watches it, netavark and aardvark-dns handle networking.
+- id: ats142-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check the rootless setup.
+  source_readings:
+  - sections/section-010/module-20/course-010-install-on-fedora.md
+  prompt: What do /etc/subuid and /etc/subgid hold?
+  options:
+  - id: a
+    text: The passwords of users who may run Podman.
+    explanation: Passwords live in /etc/shadow, not in these files.
+  - id: b
+    text: The list of registries Podman searches for short image names.
+    explanation: Registries are set in /etc/containers/registries.conf.
+  - id: c
+    text: The ranges of extra user and group IDs each user may use in rootless containers.
+    explanation: Correct. Podman maps the IDs inside a container into this range.
+  correct_option: c
+  explanation: Each line gives a user, a first ID and a count of IDs that rootless containers may use.
+- id: ats142-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check the rootless setup.
+  source_readings:
+  - sections/section-010/module-20/course-010-install-on-fedora.md
+  prompt: Which command prints true when Podman runs as your own user?
+  options:
+  - id: a
+    text: podman info --format '{{.Host.Security.Rootless}}'
+    explanation: Correct. The field reports whether Podman runs rootless.
+  - id: b
+    text: podman --version
+    explanation: This prints only the version.
+  - id: c
+    text: getenforce
+    explanation: This prints the SELinux mode.
+  correct_option: a
+  explanation: podman info reports host details; --format picks the Rootless field.
+- id: ats142-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run a first rootless container.
+  source_readings:
+  - sections/section-010/module-20/course-010-install-on-fedora.md
+  prompt: You run `podman run --name hello quay.io/podman/hello:latest` and the program ends. How do you see the stopped container?
+  options:
+  - id: a
+    text: sudo podman ps -a
+    explanation: That reads root's store, not yours.
+  - id: b
+    text: podman ps -a
+    explanation: Correct. -a lists stopped containers too.
+  - id: c
+    text: podman ps
+    explanation: Without -a, podman ps lists only running containers.
+  correct_option: b
+  explanation: A stopped container stays in the store; podman ps -a lists it.
+- id: ats142-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Run a first rootless container.
+  source_readings:
+  - sections/section-010/module-20/course-010-install-on-fedora.md
+  prompt: A container you started as student is missing from `sudo podman ps -a`. Why?
+  options:
+  - id: a
+    text: The container was removed when it stopped.
+    explanation: It still appears in podman ps -a as student.
+  - id: b
+    text: SELinux hides containers from root.
+    explanation: SELinux does not hide containers from podman ps.
+  - id: c
+    text: Root has its own container store, separate from student's store.
+    explanation: Correct. Each user has their own store.
+  correct_option: c
+  explanation: Rootless containers live in the user's home directory; root's store is /var/lib/containers/storage.
+- id: ats142-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install Podman on macOS and Windows.
+  source_readings:
+  - sections/section-010/module-20/course-020-other-systems.md
+  prompt: You installed Podman on a Mac. What do you run once before your first container?
+  options:
+  - id: a
+    text: podman machine init, then podman machine start
+    explanation: Correct. Containers need a Linux kernel, so Podman creates a Linux virtual machine.
+  - id: b
+    text: sudo systemctl start podman
+    explanation: There is no Podman daemon to start, and macOS has no systemctl.
+  - id: c
+    text: Nothing; containers run directly on the macOS kernel.
+    explanation: Containers need a Linux kernel.
+  correct_option: a
+  explanation: podman machine init creates the Linux virtual machine and podman machine start boots it.
+- id: ats142-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install Podman on macOS and Windows.
+  source_readings:
+  - sections/section-010/module-20/course-020-other-systems.md
+  prompt: After a restart of a Windows computer, `podman run` fails to connect. What is missing?
+  options:
+  - id: a
+    text: podman machine init must run again.
+    explanation: init is needed only once.
+  - id: b
+    text: The Podman machine is stopped; run podman machine start.
+    explanation: Correct. The machine must be started after each restart.
+  - id: c
+    text: Podman must be installed again.
+    explanation: The installation stays.
+  correct_option: b
+  explanation: podman machine init runs once; podman machine start runs after every restart.

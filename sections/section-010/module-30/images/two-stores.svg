@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">The rootless store and the root store</title>
+  <desc id="desc">On the left, podman run as student uses the store /home/student/.local/share/containers/storage. On the right, sudo podman uses the store /var/lib/containers/storage. Each store has its own images and containers, and the two stores share nothing.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; }
+    .box, .ask, .ok, .drop, .blue { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .small { font-size: 12px; fill: #52606d; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="ok" x="60" y="30" width="300" height="50" rx="8"/>
+  <text x="210" y="60" text-anchor="middle" class="code">student: podman ...</text>
+  <rect class="drop" x="500" y="30" width="300" height="50" rx="8"/>
+  <text x="650" y="60" text-anchor="middle" class="code">sudo podman ...</text>
+  <path class="okline" d="M210 80 V125" marker-end="url(#arrowok)"/>
+  <path class="line" d="M650 80 V125" marker-end="url(#arrow)"/>
+  <rect class="frame" x="30" y="130" width="360" height="140" rx="10"/>
+  <text x="210" y="154" text-anchor="middle" class="code small">/home/student/.local/share/containers/storage</text>
+  <rect class="box" x="60" y="172" width="135" height="70" rx="8"/><text x="127" y="203" text-anchor="middle">images</text><text x="127" y="224" text-anchor="middle" class="small">owned by student</text>
+  <rect class="box" x="225" y="172" width="135" height="70" rx="8"/><text x="292" y="203" text-anchor="middle">containers</text><text x="292" y="224" text-anchor="middle" class="small">owned by student</text>
+  <rect class="frame" x="470" y="130" width="360" height="140" rx="10"/>
+  <text x="650" y="154" text-anchor="middle" class="code small">/var/lib/containers/storage</text>
+  <rect class="box" x="500" y="172" width="135" height="70" rx="8"/><text x="567" y="203" text-anchor="middle">images</text><text x="567" y="224" text-anchor="middle" class="small">owned by root</text>
+  <rect class="box" x="665" y="172" width="135" height="70" rx="8"/><text x="732" y="203" text-anchor="middle">containers</text><text x="732" y="224" text-anchor="middle" class="small">owned by root</text>
+  <text x="430" y="205" text-anchor="middle" class="label">no sharing</text>
+</svg>
