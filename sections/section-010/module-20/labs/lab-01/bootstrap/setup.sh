@@ -12,6 +12,11 @@ source "$(dirname "$0")/helpers.sh"
 require_selinux_enforcing
 freeze_package_repositories
 install_packages skopeo
+# Fedora Cloud 45 ships Podman. Remove it so the learner installs it; skopeo
+# keeps the shared container libraries and policy files in place.
+if rpm -q podman >/dev/null 2>&1; then
+  sudo dnf -y -q remove podman
+fi
 enable_linger
 preload_image "$IMAGE_HELLO"
 if command -v podman >/dev/null; then
