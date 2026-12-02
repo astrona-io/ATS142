@@ -4,9 +4,10 @@ metadata:
   docs:
     guide: docs/overview.md
 runtime:
-  # Fedora Cloud 45 (SELinux enforcing). The bootstrap installs the pinned
-  # Podman packages from the frozen release repository. This image block is
-  # the same in every lab and playground of the course.
+  # Plain Fedora Cloud 45 (SELinux enforcing), without Podman: the learner
+  # installs the pinned Podman packages from the frozen release repository.
+  # Only the Podman install lab and playground use this image block; every
+  # other lab and playground runs on the course image with Podman installed.
   type: qemu
   qemu:
   - image:
