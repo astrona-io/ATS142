@@ -14,12 +14,13 @@ Podman Fundamentals is an Astrona course, not a certification exam. It gives you
 
 When you finish this part of the course, Meet Podman, you will be able to:
 
-- Explain what a container and an image are, and how Podman runs containers without a daemon and without root.
-- Install Podman on Linux, and know how `podman machine` runs it on macOS and Windows.
+- Explain what a container and an image are, where Podman comes from, and how Podman runs containers without a daemon and without root.
+- Install Podman on Fedora, Debian and Ubuntu, and on macOS and Windows with `podman machine`, and work with Podman Desktop.
 - Read `podman version` and `podman info`, and find where Podman keeps your images and which registries it searches.
-- Run your first rootless container and list the containers and images on your machine.
+- Find the Podman settings files and change a setting for your own user.
+- Find help for any command, and read what Podman did with `podman events`.
 
-The modules of the course follow these goals, in the same order.
+The sections and modules of the course follow these goals, in the same order.
 
 ## Words you will see
 
@@ -41,9 +42,9 @@ The names have no technical meaning. They are just easy to tell apart in a comma
 
 ## How the course is laid out
 
-The course has several modules, and each module covers one topic. A module has a landing page, one or more parts and a summary page. The landing page lists the goals and the order of the parts. The parts do the real teaching, one idea per part. A graded lab comes right after the part it practises. The summary page closes the module and repeats the key ideas. A short quiz follows each module, and a final quiz closes the course.
+The course has sections, and each section starts with a short introduction. A section has modules, and each module covers one topic. A module has a landing page, one or more parts and a summary page. The landing page lists the goals and the order of the parts. The parts do the real teaching, one idea per part. A graded lab comes right after the part it practises. The summary page closes the module and repeats the key ideas. A short quiz follows each module, and a final quiz closes the course.
 
-Most modules come with a playground. A playground is a private, ungraded practice machine: a Fedora Linux virtual machine that runs on your computer with QEMU, an emulator that runs a complete operating system. You log in as the normal user `student` and use Podman without root, the same way you would on your own Linux machine. Labs run in their own separate virtual machine, so you can try anything in the playground without any risk to your lab score.
+A module that teaches Linux commands comes with a playground. The modules that teach only ideas have none, and neither do the macOS, Windows and Podman Desktop modules, which you follow on your own computer. A playground is a private, ungraded practice machine: a Linux virtual machine, Fedora in most modules, that runs on your computer with QEMU, an emulator that runs a complete operating system. You log in as the normal user `student` and use Podman without root, the same way you would on your own Linux machine. Labs run in their own separate virtual machine, so you can try anything in the playground without any risk to your lab score.
 
 ## How to read a page
 

@@ -239,12 +239,15 @@ rules below.
   '.layers[0].digest'`): the pinned Podman packages from the
   frozen `fedora` repository, `student` with lingering enabled and every
   pinned image are already in place, so the bootstrap's install and preload
-  steps find them there and download nothing. Only the Podman install lab
-  and playground of ATS142 (`sections/section-010/module-20`) run on the
-  plain Fedora Cloud 45 image, where the learner installs Podman. The image
-  block in `config.yaml` is the same in every other lab and playground (the
-  check allows only these two blocks), so a switch to another image changes
-  that block only. The learner works as `student`, a
+  steps find them there and download nothing. Only the Podman install labs
+  and playgrounds of ATS142 run on a plain image, where the learner installs
+  Podman: `sections/section-020/module-10` on Fedora Cloud 45 and
+  `sections/section-020/module-20` on Ubuntu 24.04
+  (`ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-foundation-20261201-amd64`,
+  which has no `student` user and no Podman). The image block in
+  `config.yaml` is the same in every other lab and playground (the check
+  allows only one block per group: course, Fedora install, Ubuntu install),
+  so a switch to another image changes that block only. The learner works as `student`, a
   normal user with rootless Podman, a systemd user session kept alive by
   `loginctl enable-linger`, pasta for networking and Quadlet.
 - **Pinned versions.** `scripts/ci/lab-files/vm-helpers.sh` pins the Podman
@@ -373,7 +376,7 @@ different: no daemon, and no root.
 ### Reusable question data
 
 Write original single-choice questions as YAML question banks. Each module
-has one `sections/section-010/module-N0/quiz.yaml` with 5 to 8 questions, and
+has one `sections/section-0N0/module-N0/quiz.yaml` with 5 to 8 questions, and
 the course ends with `sections/final-domain-quiz.yaml`, sized by the domain
 weight (about 0.8 questions per weight percent). Use the contract in
 `scripts/ci/question-bank.schema.json`. Register every bank in

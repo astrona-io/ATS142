@@ -1,4 +1,4 @@
-# Knowledge check for module 10. Contract: scripts/ci/question-bank.schema.json.
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
 # Keep question ids stable once published.
 schema_version: 1
 kind: question_bank
@@ -9,7 +9,7 @@ provenance: Original practice material written for this course; not official exa
 scope:
   type: module
   id: section-010/module-10
-  title: What Is Podman?
+  title: Containers And Images
 placement:
   position: after
   reading: sections/section-010/module-10/course-100-summary.md
@@ -19,7 +19,7 @@ questions:
   difficulty: beginner
   learning_objective: Explain what a container is on a Linux machine.
   source_readings:
-  - sections/section-010/module-10/course-010-containers-and-images.md
+  - sections/section-010/module-10/course-010-a-container-is-a-process.md
   prompt: You start a container and then look at the process list of the host. What do you find?
   options:
   - id: a
@@ -38,7 +38,7 @@ questions:
   difficulty: beginner
   learning_objective: Explain how a container uses its image.
   source_readings:
-  - sections/section-010/module-10/course-010-containers-and-images.md
+  - sections/section-010/module-10/course-020-images-and-registries.md
   prompt: A process inside a container deletes a file that came from the image. Then you start a second container from the same image. Is the file there?
   options:
   - id: a
@@ -57,7 +57,7 @@ questions:
   difficulty: beginner
   learning_objective: Name the parts of a fully qualified image name.
   source_readings:
-  - sections/section-010/module-10/course-010-containers-and-images.md
+  - sections/section-010/module-10/course-020-images-and-registries.md
   prompt: In the image name `quay.io/podman/hello:latest`, what is `latest`?
   options:
   - id: a
@@ -71,98 +71,60 @@ questions:
     explanation: Correct. Tags are names that can point to new images over time.
   correct_option: c
   explanation: An image name is registry, repository and tag. Only a digest names one exact image forever.
-- id: ats142-010-01-q04
+- id: ats142-010-01-q09
   type: single_choice
   difficulty: beginner
-  learning_objective: Explain how Podman starts a container without a daemon.
+  learning_objective: Explain which kernel features isolate and limit a container.
   source_readings:
-  - sections/section-010/module-10/course-020-no-daemon-no-root.md
-  prompt: You run `podman run -d` and the container starts. Which process stays next to the container to keep its output and record its exit code?
+  - sections/section-010/module-10/course-010-a-container-is-a-process.md
+  prompt: Which pair of Linux kernel features does a container rely on?
   options:
   - id: a
-    text: A Podman daemon that runs as root.
-    explanation: Podman has no daemon.
+    text: Namespaces to isolate what it sees, and control groups to limit what it uses.
+    explanation: Correct. Namespaces isolate; control groups limit CPU, memory and other resources.
   - id: b
-    text: conmon, the container monitor.
-    explanation: Correct. conmon stays alive next to each container.
+    text: A hypervisor to run it, and a guest kernel to boot it.
+    explanation: Those belong to a virtual machine.
   - id: c
-    text: The `podman run` process, which waits until the container stops.
-    explanation: With `-d`, `podman` exits as soon as the container runs.
-  correct_option: b
-  explanation: Podman prepares the container, the runtime creates it, and conmon stays to hold its output and exit code. Then `podman` exits.
-- id: ats142-010-01-q05
-  type: single_choice
-  difficulty: beginner
-  learning_objective: Name the component that creates the container.
-  source_readings:
-  - sections/section-010/module-10/course-020-no-daemon-no-root.md
-  prompt: Which program asks the Linux kernel for the namespaces and control groups of a new container on Fedora?
-  options:
-  - id: a
-    text: The container runtime, `crun`.
-    explanation: Correct. The OCI runtime creates the container.
-  - id: b
-    text: systemd, the init system.
-    explanation: systemd can manage containers, but it does not create them.
-  - id: c
-    text: The registry that served the image.
-    explanation: A registry only stores and serves images.
+    text: Firewall rules to hide it, and a separate disk to store it.
+    explanation: Neither makes a process a container.
   correct_option: a
-  explanation: The OCI runtime (`crun` on Fedora, `runc` elsewhere) creates the namespaces and control groups and starts the container process.
-- id: ats142-010-01-q06
+  explanation: A container is a normal process. Namespaces give it its own view of the system and control groups limit its resources.
+- id: ats142-010-01-q10
   type: single_choice
   difficulty: beginner
-  learning_objective: Explain why rootless containers are safer.
+  learning_objective: Explain how a container differs from a virtual machine.
   source_readings:
-  - sections/section-010/module-10/course-020-no-daemon-no-root.md
-  prompt: A process runs as root inside a rootless container started by the user `student`. It breaks out of the container. Which rights does it have on the host?
+  - sections/section-010/module-10/course-010-a-container-is-a-process.md
+  prompt: Why does a Linux container start much faster than a virtual machine?
   options:
   - id: a
-    text: Root rights, because it was root inside the container.
-    explanation: Root inside a rootless container maps to the normal user outside.
+    text: It uses a smaller image format.
+    explanation: The image format does not decide start-up time.
   - id: b
-    text: The rights of `student`, because the user namespace maps container root to that user.
-    explanation: Correct. That is the point of rootless containers.
+    text: It shares the kernel of the host, so no operating system has to boot.
+    explanation: Correct. A container is a process on the running kernel.
   - id: c
-    text: No rights at all, because the host kills it at once.
-    explanation: The kernel does not kill it; it simply has only the user's rights.
+    text: It skips all security checks.
+    explanation: Containers are isolated by the kernel; nothing is skipped.
   correct_option: b
-  explanation: A user namespace maps user ID 0 inside the container to the user who started it, so a breakout gains only that user's rights.
-- id: ats142-010-01-q07
+  explanation: A virtual machine boots a whole operating system with its own kernel. A container is only a new process on the host kernel.
+- id: ats142-010-01-q11
   type: single_choice
   difficulty: beginner
-  learning_objective: Explain why rootless and rootful Podman show different containers.
+  learning_objective: Explain when a digest is the better choice than a tag.
   source_readings:
-  - sections/section-010/module-10/course-020-no-daemon-no-root.md
-  prompt: You started a container as `student`. `podman ps` lists it, but `sudo podman ps` does not. Why?
+  - sections/section-010/module-10/course-020-images-and-registries.md
+  prompt: A script must always run exactly the same image, even if the owner pushes a new version. How should it name the image?
   options:
   - id: a
-    text: The container crashed when `sudo` ran.
-    explanation: Running `sudo podman ps` does not touch the user's containers.
+    text: By its tag, for example `:latest`.
+    explanation: A tag can move to another image.
   - id: b
-    text: Root needs `podman ps --all` to see other users' containers.
-    explanation: No flag shows another user's store.
+    text: By its digest, for example `@sha256:...`.
+    explanation: Correct. A digest is the checksum of the content and never changes.
   - id: c
-    text: Each user has a separate store; root uses `/var/lib/containers/storage` and `student` uses `~/.local/share/containers/storage`.
-    explanation: Correct. Rootless and rootful Podman keep separate containers and images.
-  correct_option: c
-  explanation: Every user has their own Podman store, so the lists differ. Do not add `sudo` to find a rootless container.
-- id: ats142-010-01-q08
-  type: single_choice
-  difficulty: beginner
-  learning_objective: Explain how Podman runs on macOS and Windows.
-  source_readings:
-  - sections/section-010/module-10/course-030-podman-on-every-system.md
-  prompt: On a Mac, `podman run` fails with a connection error. What is the most likely cause?
-  options:
-  - id: a
-    text: The Linux virtual machine that `podman machine` manages is not running.
-    explanation: Correct. On macOS, the `podman` command is a client of Podman inside that virtual machine.
-  - id: b
-    text: macOS needs a Podman daemon that must be started with `sudo`.
-    explanation: There is no daemon to start with `sudo`; the virtual machine must run.
-  - id: c
-    text: Containers cannot run on a Mac at all.
-    explanation: They run inside the Linux virtual machine that `podman machine` creates.
-  correct_option: a
-  explanation: Containers need a Linux kernel. On macOS and Windows, start the virtual machine with `podman machine start`.
+    text: By its repository name only.
+    explanation: Without a tag or digest, the tool picks a default tag that can move.
+  correct_option: b
+  explanation: A digest is the SHA-256 checksum of the image content, so it always names the same image.

@@ -1,17 +1,12 @@
 # Summary
 
-`podman version` prints the version report. On Linux it has only a `Client` section, because the `podman` command does all the work itself; on macOS and Windows a `Server` section describes the Podman inside the `podman machine` virtual machine. `podman info` prints the longer host report in YAML, with the parts `host`, `store`, `registries` and `version`.
+A daemon is a program that runs all the time in the background, often as root, and does work for clients. Podman has none. `podman run` prepares the container itself, starts the OCI runtime (`crun` on Fedora) to create it, and starts conmon to watch it. Then `podman` exits. This fork and exec model makes containers children of normal processes, so systemd can manage them.
 
-The `--format` flag takes a Go template and prints single fields: `{{.Client.Version}}` for the version, `{{.Store.GraphRoot}}` for the store folder and `{{.Host.Security.Rootless}}` for the rootless flag. Field names are case-sensitive, and single quotes keep the shell away from the template. The shell's `>` saves the result in a file.
-
-A rootless user keeps images and containers in `~/.local/share/containers/storage`; root uses `/var/lib/containers/storage`, and the two stores share nothing. Short image names are resolved with the search list in `/etc/containers/registries.conf` (`unqualified-search-registries`), which a personal `~/.config/containers/registries.conf` can replace. Full image names avoid the question of which registry to use.
-
-An image goes through a short life on your machine: `podman pull` stores it, `podman run` creates a container from it, `podman logs` reads the saved output of the container even after it stopped, `podman rm` removes the container and `podman rmi` removes the image once no container uses it. `podman run --rm` removes the container when it stops.
+Podman is rootless by default. A normal user runs containers without `sudo`, and a user namespace maps root inside the container to that user outside. If a process breaks out, it has only that user's rights. Each user has their own store under `~/.local/share/containers/storage`; root uses `/var/lib/containers/storage`.
 
 Key facts to remember:
 
-- `podman ps -a` lists stopped containers; `podman ps` lists running ones only.
-- `podman info --format '{{.Store.GraphRoot}}'` prints your store folder.
-- Remove the container before the image.
-
-<!-- astrona:playground:destroy -->
+- No daemon: `podman`, the runtime and conmon; nothing else stays running.
+- One conmon per container.
+- Rootless: root inside maps to your user outside.
+- `podman ps` and `sudo podman ps` show different stores.

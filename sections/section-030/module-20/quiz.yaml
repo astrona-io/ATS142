@@ -1,0 +1,130 @@
+# Knowledge check for section 030, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-030-02
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-030/module-20
+  title: Configuration Files
+placement:
+  position: after
+  reading: sections/section-030/module-20/course-100-summary.md
+questions:
+- id: ats142-030-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the four settings files and what each one decides.
+  source_readings:
+  - sections/section-030/module-20/course-010-where-podman-reads-settings.md
+  prompt: Which file decides where Podman stores images and containers?
+  options:
+  - id: a
+    text: registries.conf
+    explanation: It decides which registries Podman uses.
+  - id: b
+    text: storage.conf
+    explanation: Correct.
+  - id: c
+    text: policy.json
+    explanation: It decides which images Podman trusts.
+  correct_option: b
+  explanation: storage.conf sets the storage driver and the store folders.
+- id: ats142-030-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain which copy of a settings file wins.
+  source_readings:
+  - sections/section-030/module-20/course-010-where-podman-reads-settings.md
+  prompt: containers.conf exists in /usr/share/containers, /etc/containers and ~/.config/containers. Which copy does your rootless Podman use as its main file?
+  options:
+  - id: a
+    text: /usr/share/containers/containers.conf
+    explanation: It has the lowest priority.
+  - id: b
+    text: /etc/containers/containers.conf
+    explanation: Your own copy wins over it.
+  - id: c
+    text: ~/.config/containers/containers.conf
+    explanation: Correct.
+  correct_option: c
+  explanation: Home folder, then /etc/containers, then /usr/share/containers.
+- id: ats142-030-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain which copy of a settings file wins.
+  source_readings:
+  - sections/section-030/module-20/course-010-where-podman-reads-settings.md
+  prompt: Why should you never edit files in /usr/share/containers?
+  options:
+  - id: a
+    text: A package update may replace them.
+    explanation: Correct.
+  - id: b
+    text: Podman never reads them.
+    explanation: Podman reads them when no higher copy exists.
+  - id: c
+    text: They are binary files.
+    explanation: They are plain text.
+  correct_option: a
+  explanation: Put changes in /etc/containers or in your home folder.
+- id: ats142-030-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write a user drop-in file for registries.conf.
+  source_readings:
+  - sections/section-030/module-20/course-020-edit-a-user-copy.md
+  prompt: Which lines make your rootless Podman search only quay.io for short names?
+  options:
+  - id: a
+    text: search = "quay.io" in containers.conf
+    explanation: That key does not exist there.
+  - id: b
+    text: unqualified-search-registries = ["quay.io"] in ~/.config/containers/registries.conf.d/50-probe.conf
+    explanation: Correct.
+  - id: c
+    text: location = "quay.io" in /usr/share/containers/storage.conf
+    explanation: storage.conf does not hold registries.
+  correct_option: b
+  explanation: unqualified-search-registries sets the search list.
+- id: ats142-030-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write a user drop-in file for registries.conf.
+  source_readings:
+  - sections/section-030/module-20/course-020-edit-a-user-copy.md
+  prompt: On Fedora, you set unqualified-search-registries in ~/.config/containers/registries.conf, but podman info still shows the old list. Why?
+  options:
+  - id: a
+    text: Root must restart the Podman daemon first.
+    explanation: Podman has no daemon; each command reads the files again.
+  - id: b
+    text: The system drop-in file 00-vendor.conf is read after every main file and sets the list again.
+    explanation: Correct. Put the key in your own drop-in file with a name that sorts after it.
+  - id: c
+    text: Podman never reads files in the home folder.
+    explanation: Rootless Podman reads them; root's Podman does not.
+  correct_option: b
+  explanation: A key in a drop-in file wins over the same key in any main file.
+- id: ats142-030-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check every change with podman info.
+  source_readings:
+  - sections/section-030/module-20/course-020-edit-a-user-copy.md
+  prompt: How do you check which event logger your Podman really uses?
+  options:
+  - id: a
+    text: cat /usr/share/containers/containers.conf
+    explanation: That shows one file, not the result.
+  - id: b
+    text: podman info --format '{{.Host.EventLogger}}'
+    explanation: Correct. podman info shows the value after reading every file.
+  - id: c
+    text: podman events --help
+    explanation: That shows options, not settings.
+  correct_option: b
+  explanation: podman info reports the values Podman uses.

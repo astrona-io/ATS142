@@ -1,0 +1,111 @@
+# Knowledge check for section 010, module 50. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-010-05
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-010/module-50
+  title: Podman And Docker
+placement:
+  position: after
+  reading: sections/section-010/module-50/course-100-summary.md
+questions:
+- id: ats142-010-05-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why images work in both tools.
+  source_readings:
+  - sections/section-010/module-50/course-010-podman-and-docker.md
+  prompt: An image was built with Docker. Can Podman run it?
+  options:
+  - id: a
+    text: Yes, both tools use the OCI image format.
+    explanation: Correct.
+  - id: b
+    text: No, it must be converted first.
+    explanation: No conversion is needed.
+  - id: c
+    text: Only if Docker is also installed.
+    explanation: Podman does not need Docker.
+  correct_option: a
+  explanation: Podman and Docker read the same OCI images from the same registries.
+- id: ats142-010-05-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how Docker API tools talk to Podman.
+  source_readings:
+  - sections/section-010/module-50/course-010-podman-and-docker.md
+  prompt: A tool talks to a Docker socket. How can it work with Podman?
+  options:
+  - id: a
+    text: Podman serves a Docker-compatible API through `podman system service` or `podman.socket`.
+    explanation: Correct.
+  - id: b
+    text: It cannot; Podman has no API.
+    explanation: Podman has a REST API.
+  - id: c
+    text: Install `dockerd` next to Podman.
+    explanation: That runs Docker, not Podman.
+  correct_option: a
+  explanation: The compatible API lets tools such as Docker Compose talk to Podman.
+- id: ats142-010-05-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what an alias changes.
+  source_readings:
+  - sections/section-010/module-50/course-010-podman-and-docker.md
+  prompt: You set `alias docker=podman`. Images you pulled earlier with Docker do not show up. Why?
+  options:
+  - id: a
+    text: The alias is broken.
+    explanation: The alias works; it only changes the command.
+  - id: b
+    text: Podman and Docker keep separate stores, so the images must be pulled again.
+    explanation: Correct.
+  - id: c
+    text: Podman hides images older than one day.
+    explanation: Podman hides nothing.
+  correct_option: b
+  explanation: An alias changes which program runs, not where images are stored.
+- id: ats142-010-05-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how Podman resolves short names.
+  source_readings:
+  - sections/section-010/module-50/course-010-podman-and-docker.md
+  prompt: You run `podman pull nginx` and Podman asks which registry to use. Why?
+  options:
+  - id: a
+    text: Podman uses the search registries in `registries.conf` instead of always adding `docker.io`.
+    explanation: Correct.
+  - id: b
+    text: The image does not exist anywhere.
+    explanation: Podman would report an error, not ask.
+  - id: c
+    text: Podman needs root to pull.
+    explanation: Rootless pulls work.
+  correct_option: a
+  explanation: Docker always adds `docker.io`. Podman uses a list of search registries and may ask you.
+- id: ats142-010-05-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the differences from Docker.
+  source_readings:
+  - sections/section-010/module-50/course-010-podman-and-docker.md
+  prompt: A guide tells you to add your user to the `docker` group. What do you do with Podman?
+  options:
+  - id: a
+    text: Add your user to a `podman` group instead.
+    explanation: There is no such group to add.
+  - id: b
+    text: Skip the step; rootless Podman needs no special group.
+    explanation: Correct.
+  - id: c
+    text: Run every command with `sudo`.
+    explanation: Rootless Podman runs without `sudo`.
+  correct_option: b
+  explanation: Podman is rootless by default and needs no group that grants root rights.

@@ -1,0 +1,149 @@
+# Knowledge check for section 020, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-020-03
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-020/module-30
+  title: Install On macOS
+placement:
+  position: after
+  reading: sections/section-020/module-30/course-100-summary.md
+questions:
+- id: ats142-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create and start a Podman machine on macOS.
+  source_readings:
+  - sections/section-020/module-30/course-020-podman-machine-on-macos.md
+  prompt: You installed Podman on a Mac. What do you run once before your first container?
+  options:
+  - id: a
+    text: podman machine init, then podman machine start
+    explanation: Correct. Containers need a Linux kernel, so Podman creates a Linux virtual machine.
+  - id: b
+    text: sudo systemctl start podman
+    explanation: There is no Podman daemon to start, and macOS has no systemctl.
+  - id: c
+    text: Nothing; containers run directly on the macOS kernel.
+    explanation: Containers need a Linux kernel.
+  correct_option: a
+  explanation: podman machine init creates the Linux virtual machine and podman machine start boots it.
+- id: ats142-020-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install Podman on a Mac with the official installer.
+  source_readings:
+  - sections/section-020/module-30/course-010-install-podman-on-macos.md
+  prompt: Which way of installing Podman on a Mac does the Podman project recommend?
+  options:
+  - id: a
+    text: The official .pkg installer from podman.io or the Podman release page.
+    explanation: Correct. It holds the helper programs that version was tested with.
+  - id: b
+    text: brew install podman
+    explanation: Homebrew works, but the project recommends the installer.
+  - id: c
+    text: Building Podman from source.
+    explanation: That is not the recommended way for users.
+  correct_option: a
+  explanation: The installer comes from the Podman maintainers and installs to /opt/podman.
+- id: ats142-020-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create and start a Podman machine on macOS.
+  source_readings:
+  - sections/section-020/module-30/course-020-podman-machine-on-macos.md
+  prompt: On a Mac, `podman version` prints a Client block and a Server block. What is the Server?
+  options:
+  - id: a
+    text: A Podman service running on macOS itself.
+    explanation: macOS has no Linux kernel; the engine runs in the virtual machine.
+  - id: b
+    text: The Podman engine inside the Linux virtual machine.
+    explanation: Correct.
+  - id: c
+    text: A remote registry.
+    explanation: A registry stores images; it is not the Podman server.
+  correct_option: b
+  explanation: The podman command on the Mac is a client; the engine runs in the Podman machine.
+- id: ats142-020-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Switch a machine between rootless and rootful mode.
+  source_readings:
+  - sections/section-020/module-30/course-020-podman-machine-on-macos.md
+  prompt: How do you switch an existing Podman machine to rootful mode?
+  options:
+  - id: a
+    text: podman machine init --rootful on the running machine.
+    explanation: init creates a new machine.
+  - id: b
+    text: sudo podman run
+    explanation: sudo on the Mac does not change the engine inside the machine.
+  - id: c
+    text: Stop the machine, run podman machine set --rootful, start it again.
+    explanation: Correct. set changes only a stopped machine.
+  correct_option: c
+  explanation: podman machine set changes the settings of a stopped machine.
+- id: ats142-020-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the default virtual machine provider on macOS.
+  source_readings:
+  - sections/section-020/module-30/course-020-podman-machine-on-macos.md
+  prompt: Which virtual machine provider does current Podman use by default on macOS?
+  options:
+  - id: a
+    text: libkrun
+    explanation: Correct. applehv is the other choice.
+  - id: b
+    text: wsl
+    explanation: WSL is a Windows provider.
+  - id: c
+    text: qemu
+    explanation: QEMU is not the default on macOS.
+  correct_option: a
+  explanation: Change the provider with [machine] provider in containers.conf or CONTAINERS_MACHINE_PROVIDER.
+- id: ats142-020-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Make Docker tools, bind mounts and published ports work with the machine.
+  source_readings:
+  - sections/section-020/module-30/course-030-docker-tools-files-and-ports.md
+  prompt: A bind mount of a folder in your Mac home folder works, but one from /opt/data shows nothing. Why?
+  options:
+  - id: a
+    text: Bind mounts never work on macOS.
+    explanation: Mounts from /Users work.
+  - id: b
+    text: The machine shares only /Users, /private and /var/folders by default.
+    explanation: Correct.
+  - id: c
+    text: /opt is read-only on every Mac.
+    explanation: The folder is simply not shared into the machine.
+  correct_option: b
+  explanation: Only shared folders are visible inside the Podman machine; choose others with podman machine init --volume.
+- id: ats142-020-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Make Docker tools, bind mounts and published ports work with the machine.
+  source_readings:
+  - sections/section-020/module-30/course-030-docker-tools-files-and-ports.md
+  prompt: What lets the `docker` command on a Mac talk to Podman without setting DOCKER_HOST?
+  options:
+  - id: a
+    text: podman-mac-helper, which links /var/run/docker.sock to the Podman machine.
+    explanation: Correct.
+  - id: b
+    text: podman compose
+    explanation: That runs Compose files; it does not link the socket.
+  - id: c
+    text: podman system migrate
+    explanation: That updates containers after settings change.
+  correct_option: a
+  explanation: The installer runs podman-mac-helper install, so tools that use the standard Docker socket reach Podman.

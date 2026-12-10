@@ -1,28 +1,23 @@
-# First Look Around
+# No Daemon And No Root
 
-Podman is installed. Before you run real applications, it helps to know where Podman keeps its things and what it does when you type a short image name. Two commands answer most of these questions: `podman version` and `podman info`.
+Many container tools need a background service that runs as root. Podman needs neither. These two design choices decide how Podman starts a container, who owns it and what an attacker can do if a container is broken into. This module explains both.
 
-This module reads the version and the host report, finds the folder where your images and containers live, and shows which registries Podman searches. Then it pulls and runs the `hello` image and follows that container from start to removal.
+This module is reading only. It has no playground and no lab, so you can read it on any device.
 
 ## What you will learn
 
 After this module, you can:
 
-- read the client version with `podman version` and pick single fields with `--format`;
-- find your storage folder and the search registries in the `podman info` report;
-- pull an image, run it, read its output again with `podman logs`, and remove the container and the image;
-- tell your own rootless store apart from root's store.
+- explain what a daemon is and why a root daemon is a risk;
+- describe how `podman`, the container runtime and conmon start and watch a container;
+- explain the fork and exec model and why it lets systemd manage containers;
+- explain what rootless means and how a user namespace maps root inside a container to a normal user;
+- say where rootless and rootful Podman keep their containers and images.
 
 ## How the module is laid out
 
-You start with **Version And Info**, where you read the two reports and save three of their values. A graded lab follows right after it. **Pull, Run And Clean Up** then takes the `hello` image through its whole life on your machine.
+You start with **No Daemon**, which follows `podman run` from the command to the running container. **No Root** then explains whose rights the container runs with and where each user's containers live.
 
 ## Before you start
 
-You should know how to run a command in a terminal and how `>` saves the output of a command to a file. You should also know that a container image holds the files of a program, and that a container is a running copy of an image.
-
-## Your playground
-
-Your playground is a Fedora Linux 45 virtual machine with SELinux turned on and Podman 6.1.3 installed. You are logged in as `student`, a normal user. The image `quay.io/podman/hello:latest` is already stored for `student`. Start your playground now and keep it running while you read:
-
-<!-- astrona:playground -->
+It helps to know that a container is an isolated Linux process started from an image, and that Linux runs every process as some user.

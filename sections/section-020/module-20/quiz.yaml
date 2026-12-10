@@ -1,0 +1,149 @@
+# Knowledge check for section 020, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-020-02
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-020/module-20
+  title: Install On Debian And Ubuntu
+placement:
+  position: after
+  reading: sections/section-020/module-20/course-100-summary.md
+questions:
+- id: ats142-020-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install Podman on Ubuntu or Debian with apt-get.
+  source_readings:
+  - sections/section-020/module-20/course-010-install-on-ubuntu.md
+  prompt: Which commands install Podman on Ubuntu?
+  options:
+  - id: a
+    text: sudo apt-get update, then sudo apt-get install -y podman
+    explanation: Correct.
+  - id: b
+    text: sudo dnf -y install podman
+    explanation: dnf is the package manager of Fedora.
+  - id: c
+    text: sudo snap install docker
+    explanation: That installs Docker, not Podman.
+  correct_option: a
+  explanation: Ubuntu and Debian ship Podman in their main archive; apt-get installs it.
+- id: ats142-020-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain which packages apt-get installs as recommended packages.
+  source_readings:
+  - sections/section-020/module-20/course-010-install-on-ubuntu.md
+  prompt: Podman was installed with `apt-get install --no-install-recommends podman`. Which package is likely missing?
+  options:
+  - id: a
+    text: conmon
+    explanation: conmon is a dependency, so it is always installed.
+  - id: b
+    text: passt
+    explanation: Correct. passt is only recommended, so the flag skips it.
+  - id: c
+    text: golang-github-containers-common
+    explanation: This dependency holds the shared settings and is always installed.
+  correct_option: b
+  explanation: apt-get installs recommended packages by default; --no-install-recommends skips passt, slirp4netns and uidmap.
+- id: ats142-020-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why passt matters.
+  source_readings:
+  - sections/section-020/module-20/course-010-install-on-ubuntu.md
+  prompt: What does the passt package give rootless Podman?
+  options:
+  - id: a
+    text: The pasta program, which connects rootless containers to the host network.
+    explanation: Correct.
+  - id: b
+    text: The OCI runtime that starts containers.
+    explanation: That is crun or runc.
+  - id: c
+    text: The shared settings files, such as registries.conf.
+    explanation: Those come from golang-github-containers-common.
+  correct_option: a
+  explanation: pasta copies traffic between a rootless container and the host, because a normal user cannot create real network devices.
+- id: ats142-020-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check and add subordinate ID ranges.
+  source_readings:
+  - sections/section-020/module-20/course-010-install-on-ubuntu.md
+  prompt: The student account has no line in /etc/subuid. Which command adds a range for user and group IDs?
+  options:
+  - id: a
+    text: sudo usermod --add-subuids 200000-265535 --add-subgids 200000-265535 student
+    explanation: Correct. It adds the same free range to both files.
+  - id: b
+    text: podman unshare cat /proc/self/uid_map
+    explanation: This only shows the mapping.
+  - id: c
+    text: sudo chmod 644 /etc/subuid
+    explanation: Permissions are not the problem; the line is missing.
+  correct_option: a
+  explanation: usermod --add-subuids and --add-subgids write a range to /etc/subuid and /etc/subgid.
+- id: ats142-020-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Make Podman use new subordinate ID ranges.
+  source_readings:
+  - sections/section-020/module-20/course-010-install-on-ubuntu.md
+  prompt: You added subordinate ID ranges, but `podman unshare cat /proc/self/uid_map` still prints one line. What do you run?
+  options:
+  - id: a
+    text: podman machine init
+    explanation: There is no Podman machine on Linux.
+  - id: b
+    text: podman system migrate
+    explanation: Correct. It stops the old pause process so Podman builds the namespace again.
+  - id: c
+    text: sudo apt-get install --reinstall podman
+    explanation: Reinstalling does not change the running namespace.
+  correct_option: b
+  explanation: Podman keeps a pause process per user; podman system migrate makes it pick up the new ranges.
+- id: ats142-020-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the install command per distribution and check the shipped version.
+  source_readings:
+  - sections/section-020/module-20/course-020-other-distributions.md
+  prompt: Which command installs Podman on Arch Linux?
+  options:
+  - id: a
+    text: sudo apk add podman
+    explanation: apk is the package manager of Alpine Linux.
+  - id: b
+    text: sudo zypper install podman
+    explanation: zypper is the package manager of openSUSE.
+  - id: c
+    text: sudo pacman -S podman
+    explanation: Correct.
+  correct_option: c
+  explanation: 'Each distribution uses its own package manager: pacman on Arch Linux.'
+- id: ats142-020-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the install command per distribution and check the shipped version.
+  source_readings:
+  - sections/section-020/module-20/course-020-other-distributions.md
+  prompt: Why does Ubuntu 24.04 LTS ship an older Podman than Fedora?
+  options:
+  - id: a
+    text: A long-term support release keeps the versions it started with and adds only fixes.
+    explanation: Correct.
+  - id: b
+    text: Ubuntu does not allow newer Podman versions to run.
+    explanation: Nothing blocks newer versions; the archive simply keeps the old one.
+  - id: c
+    text: Fedora builds Podman from a different project.
+    explanation: Both ship the same upstream Podman.
+  correct_option: a
+  explanation: LTS releases favour stability; fast-moving distributions follow new releases closely.

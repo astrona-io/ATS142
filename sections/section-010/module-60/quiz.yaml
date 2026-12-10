@@ -1,0 +1,130 @@
+# Knowledge check for section 010, module 60. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-010-06
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-010/module-60
+  title: Podman On Every System
+placement:
+  position: after
+  reading: sections/section-010/module-60/course-100-summary.md
+questions:
+- id: ats142-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how Podman runs on macOS and Windows.
+  source_readings:
+  - sections/section-010/module-60/course-010-linux-macos-and-windows.md
+  prompt: On a Mac, `podman run` fails with a connection error. What is the most likely cause?
+  options:
+  - id: a
+    text: The Linux virtual machine that `podman machine` manages is not running.
+    explanation: Correct. On macOS, the `podman` command is a client of Podman inside that virtual machine.
+  - id: b
+    text: macOS needs a Podman daemon that must be started with `sudo`.
+    explanation: There is no daemon to start with `sudo`; the virtual machine must run.
+  - id: c
+    text: Containers cannot run on a Mac at all.
+    explanation: They run inside the Linux virtual machine that `podman machine` creates.
+  correct_option: a
+  explanation: Containers need a Linux kernel. On macOS and Windows, start the virtual machine with `podman machine start`.
+- id: ats142-010-06-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why macOS and Windows need a virtual machine.
+  source_readings:
+  - sections/section-010/module-60/course-010-linux-macos-and-windows.md
+  prompt: Why does Podman need a virtual machine on macOS and Windows but not on Linux?
+  options:
+  - id: a
+    text: Containers are Linux processes and need a Linux kernel.
+    explanation: Correct.
+  - id: b
+    text: Podman is not allowed on macOS and Windows.
+    explanation: Podman supports both.
+  - id: c
+    text: The virtual machine makes images smaller.
+    explanation: Image size is not the reason.
+  correct_option: a
+  explanation: Containers share the Linux kernel, so on other systems Podman runs one inside a virtual machine.
+- id: ats142-010-06-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Describe what podman machine does.
+  source_readings:
+  - sections/section-010/module-60/course-010-linux-macos-and-windows.md
+  prompt: What does `podman machine init` do?
+  options:
+  - id: a
+    text: It starts a container.
+    explanation: It creates the virtual machine.
+  - id: b
+    text: It downloads a Linux image and creates the virtual machine.
+    explanation: Correct.
+  - id: c
+    text: It installs Podman Desktop.
+    explanation: It does not install other software.
+  correct_option: b
+  explanation: '`podman machine init` creates the machine; `podman machine start` boots it.'
+- id: ats142-010-06-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the client and server of podman version.
+  source_readings:
+  - sections/section-010/module-60/course-010-linux-macos-and-windows.md
+  prompt: On a Mac, `podman version` shows a `Client` and a `Server` part. What is the `Server`?
+  options:
+  - id: a
+    text: A Podman service on a remote data center.
+    explanation: It runs on your own computer, inside the virtual machine.
+  - id: b
+    text: The Podman engine inside the Linux virtual machine.
+    explanation: Correct.
+  - id: c
+    text: The macOS kernel.
+    explanation: The containers do not run on the macOS kernel.
+  correct_option: b
+  explanation: The `podman` command on the Mac is a client of Podman inside the virtual machine.
+- id: ats142-010-06-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the Windows virtualization options.
+  source_readings:
+  - sections/section-010/module-60/course-010-linux-macos-and-windows.md
+  prompt: Which two technologies can run the Podman virtual machine on Windows?
+  options:
+  - id: a
+    text: WSL 2 and Hyper-V.
+    explanation: Correct.
+  - id: b
+    text: VirtualBox and VMware.
+    explanation: Podman machine does not use them on Windows.
+  - id: c
+    text: libkrun and Docker Desktop.
+    explanation: libkrun is for macOS, and Docker Desktop is another product.
+  correct_option: a
+  explanation: On Windows, the machine runs with WSL 2 or Hyper-V.
+- id: ats142-010-06-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Say what Podman Desktop is.
+  source_readings:
+  - sections/section-010/module-60/course-010-linux-macos-and-windows.md
+  prompt: How does Podman Desktop relate to the `podman` command?
+  options:
+  - id: a
+    text: It is a separate container engine with its own images.
+    explanation: It uses the same Podman engine.
+  - id: b
+    text: It is a graphical application on top of the same Podman engine and machine.
+    explanation: Correct.
+  - id: c
+    text: It replaces the command line, which stops working.
+    explanation: Both keep working side by side.
+  correct_option: b
+  explanation: Podman Desktop shows and manages the same containers, images and machine that the command line uses.

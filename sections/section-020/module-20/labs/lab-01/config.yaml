@@ -1,0 +1,65 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-142-lab-020-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # Ubuntu 24.04 LTS without Podman: the learner installs Podman from the
+  # Ubuntu archive. Only the Ubuntu install lab and playground use this image
+  # block.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-foundation-20261201-amd64
+      checksum: "sha256:3205bae1a5f53ef1fb575dce9c188911752ff9b0f85bdf45d47c396fdd74c4d1"
+    arch: x86_64
+    cpus: 2
+    memoryMB: 4096
+    diskSizeGB: 20
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: podman-installed
+    description: The podman package is installed and student can run podman
+    type: file
+    source: vm/validate-podman-installed.sh
+    points: 2
+  - name: passt-installed
+    description: The passt package is installed and the pasta program is on the PATH
+    type: file
+    source: vm/validate-passt-installed.sh
+    points: 2
+  - name: subordinate-ids
+    description: student has 65536 or more subordinate user and group IDs, and Podman maps them
+    type: file
+    source: vm/validate-subordinate-ids.sh
+    points: 3
+  - name: rootless-hello
+    description: Container hello-142 of student ran quay.io/podman/hello:latest and exited with code 0
+    type: file
+    source: vm/validate-rootless-hello.sh
+    points: 3

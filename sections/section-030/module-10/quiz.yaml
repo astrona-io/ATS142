@@ -1,0 +1,168 @@
+# Knowledge check for section 030, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-030-01
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-030/module-10
+  title: Version, Info And A First Image
+placement:
+  position: after
+  reading: sections/section-030/module-10/course-100-summary.md
+questions:
+- id: ats142-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the Podman version.
+  source_readings:
+  - sections/section-030/module-10/course-010-version-and-info.md
+  prompt: Which command prints only the Podman client version, for example 6.1.3?
+  options:
+  - id: a
+    text: podman version --format '{{.Client.Version}}'
+    explanation: Correct. The template picks one field.
+  - id: b
+    text: podman version
+    explanation: This prints the whole version report.
+  - id: c
+    text: podman info --version
+    explanation: This flag does not exist.
+  correct_option: a
+  explanation: --format with {{.Client.Version}} prints only the client version.
+- id: ats142-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the Podman version.
+  source_readings:
+  - sections/section-030/module-10/course-010-version-and-info.md
+  prompt: Why does `podman version` on Linux show no Server section?
+  options:
+  - id: a
+    text: Linux hides the Server section unless you use sudo.
+    explanation: sudo does not add a server section.
+  - id: b
+    text: The podman command does all the work itself; there is no daemon or virtual machine.
+    explanation: Correct.
+  - id: c
+    text: The server is turned off until you start it with systemctl.
+    explanation: Podman has no server to start.
+  correct_option: b
+  explanation: On macOS and Windows the Server section describes Podman inside the podman machine virtual machine. Linux needs none.
+- id: ats142-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the storage folder.
+  source_readings:
+  - sections/section-030/module-10/course-010-version-and-info.md
+  prompt: Where does rootless Podman keep the images of the user student?
+  options:
+  - id: a
+    text: /var/lib/containers/storage
+    explanation: That is root's store.
+  - id: b
+    text: /etc/containers
+    explanation: That folder holds configuration files.
+  - id: c
+    text: /home/student/.local/share/containers/storage
+    explanation: Correct. The store is in the home directory of the user.
+  correct_option: c
+  explanation: podman info --format '{{.Store.GraphRoot}}' prints the graph root of your store.
+- id: ats142-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the search registries.
+  source_readings:
+  - sections/section-030/module-10/course-010-version-and-info.md
+  prompt: Which settings file, with its drop-in files, sets the registries Podman searches for a short image name?
+  options:
+  - id: a
+    text: registries.conf
+    explanation: Correct. The key is unqualified-search-registries.
+  - id: b
+    text: policy.json
+    explanation: That file sets image signature rules.
+  - id: c
+    text: /etc/hosts
+    explanation: That file maps host names to addresses.
+  correct_option: a
+  explanation: unqualified-search-registries in registries.conf lists the registries in search order.
+- id: ats142-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the search registries.
+  source_readings:
+  - sections/section-030/module-10/course-010-version-and-info.md
+  prompt: Why does this course always write full image names such as quay.io/podman/hello:latest?
+  options:
+  - id: a
+    text: Full names make the image smaller.
+    explanation: The name does not change the image.
+  - id: b
+    text: A short name can exist on several registries, so Podman would have to choose or ask.
+    explanation: Correct.
+  - id: c
+    text: Short names are not allowed by Podman.
+    explanation: Short names work; Podman resolves them with the search list.
+  correct_option: b
+  explanation: A full name says exactly which registry to use, so the result is the same on every machine.
+- id: ats142-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Run and inspect a container.
+  source_readings:
+  - sections/section-030/module-10/course-020-pull-run-and-clean-up.md
+  prompt: A container stopped a minute ago. How do you read what it printed?
+  options:
+  - id: a
+    text: podman run <name>
+    explanation: This creates a new container.
+  - id: b
+    text: podman ps <name>
+    explanation: podman ps lists containers; it does not show their output.
+  - id: c
+    text: podman logs <name>
+    explanation: Correct. conmon saved the output.
+  correct_option: c
+  explanation: podman logs reads the saved output, also of stopped containers.
+- id: ats142-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Clean up containers and images.
+  source_readings:
+  - sections/section-030/module-10/course-020-pull-run-and-clean-up.md
+  prompt: '`podman rmi quay.io/podman/hello:latest` fails because the image is in use. What do you do?'
+  options:
+  - id: a
+    text: Remove the container that uses it with podman rm, then run podman rmi again.
+    explanation: Correct.
+  - id: b
+    text: Run the command with sudo.
+    explanation: sudo works on root's store, not yours.
+  - id: c
+    text: Restart the Podman daemon.
+    explanation: There is no daemon.
+  correct_option: a
+  explanation: An image cannot be removed while a container, even a stopped one, uses it.
+- id: ats142-010-03-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Clean up containers and images.
+  source_readings:
+  - sections/section-030/module-10/course-020-pull-run-and-clean-up.md
+  prompt: What does `podman run --rm` change?
+  options:
+  - id: a
+    text: Podman runs the container as root.
+    explanation: --rm has nothing to do with root.
+  - id: b
+    text: Podman removes the container as soon as it stops.
+    explanation: Correct.
+  - id: c
+    text: Podman removes the image after the run.
+    explanation: The image stays.
+  correct_option: b
+  explanation: --rm saves the podman rm step for containers you do not need to keep.

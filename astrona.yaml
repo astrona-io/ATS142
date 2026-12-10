@@ -4,7 +4,7 @@
 # landing page (course-000.md), its parts (course-0N0-*.md) and, right after
 # the part a lab practises, the lab's question.md, the `type: lab` entry and
 # the lab's solution.md. The summary page and the knowledge check come last.
-# The first module of the section opens with the section introduction.
+# The first module of each section opens with that section's introduction.
 # The final domain quiz closes the course. Playgrounds are not listed: the
 # playground marker on the landing page shows them.
 #
@@ -13,8 +13,8 @@ training:
   id: ATS142
   title: 'Podman Fundamentals: Meet Podman'
   maturity: alpha
-  description: What Podman is, how to install it on Linux, macOS and Windows, and a first look at a rootless
-    Podman setup.
+  description: What Podman is and where it comes from, how to install it on Linux, macOS and Windows and with
+    Podman Desktop, and a first look at a rootless Podman setup.
 modules:
 - id: module-intro
   title: Introduction
@@ -33,49 +33,147 @@ modules:
     title: How This Course Is Made
     path: sections/intro/30-how-this-course-is-made.md
 - id: module-010-01
-  title: What Is Podman?
-  description: 'Containers and images, and what makes Podman different: no daemon and no root.'
+  title: Containers And Images
+  description: What a container, an image and a registry are, and how a container runs as an isolated process.
   content:
   - type: reading
-    title: Meet Podman
+    title: What Is Podman
     path: sections/section-010/00-introduction.md
   - type: reading
-    title: What Is Podman?
+    title: Containers And Images
     path: sections/section-010/module-10/course-000.md
   - type: reading
-    title: Containers And Images
-    path: sections/section-010/module-10/course-010-containers-and-images.md
+    title: A Container Is A Process
+    path: sections/section-010/module-10/course-010-a-container-is-a-process.md
   - type: reading
-    title: No Daemon And No Root
-    path: sections/section-010/module-10/course-020-no-daemon-no-root.md
-  - type: reading
-    title: Podman On Every System
-    path: sections/section-010/module-10/course-030-podman-on-every-system.md
+    title: Images And Registries
+    path: sections/section-010/module-10/course-020-images-and-registries.md
   - type: reading
     title: Summary
     path: sections/section-010/module-10/course-100-summary.md
   - type: quiz
-    title: What Is Podman? Knowledge Check
+    title: Containers And Images Knowledge Check
     path: sections/section-010/module-10/quiz.yaml
-    question_count: 8
+    question_count: 6
     pass_score: 70
 - id: module-010-02
-  title: Install Podman
-  description: Install Podman on Fedora, check the rootless setup and run a first container; install on
-    other systems.
+  title: Where Podman Comes From
+  description: How Podman grew out of the CRI-O project and how it joined the Cloud Native Computing Foundation.
+  content:
+  - type: reading
+    title: Where Podman Comes From
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: From kpod To Podman
+    path: sections/section-010/module-20/course-010-from-kpod-to-podman.md
+  - type: reading
+    title: Podman In The CNCF
+    path: sections/section-010/module-20/course-020-podman-in-the-cncf.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: Where Podman Comes From Knowledge Check
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+- id: module-010-03
+  title: No Daemon And No Root
+  description: How Podman starts containers without a daemon, and why rootless containers are safer.
+  content:
+  - type: reading
+    title: No Daemon And No Root
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: No Daemon
+    path: sections/section-010/module-30/course-010-no-daemon.md
+  - type: reading
+    title: No Root
+    path: sections/section-010/module-30/course-020-no-root.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: No Daemon And No Root Knowledge Check
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+- id: module-010-04
+  title: The Containers Tool Family
+  description: Buildah, Skopeo, CRI-O and the programs that run under podman run.
+  content:
+  - type: reading
+    title: The Containers Tool Family
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Build And Move Images
+    path: sections/section-010/module-40/course-010-build-and-move-images.md
+  - type: reading
+    title: Under `podman run`
+    path: sections/section-010/module-40/course-020-under-podman-run.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: The Containers Tool Family Knowledge Check
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 7
+    pass_score: 70
+- id: module-010-05
+  title: Podman And Docker
+  description: What is the same and what is different between Podman and Docker.
+  content:
+  - type: reading
+    title: Podman And Docker
+    path: sections/section-010/module-50/course-000.md
+  - type: reading
+    title: Podman And Docker
+    path: sections/section-010/module-50/course-010-podman-and-docker.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-50/course-100-summary.md
+  - type: quiz
+    title: Podman And Docker Knowledge Check
+    path: sections/section-010/module-50/quiz.yaml
+    question_count: 5
+    pass_score: 70
+- id: module-010-06
+  title: Podman On Every System
+  description: How Podman runs on Linux, and through a Podman machine on macOS and Windows.
+  content:
+  - type: reading
+    title: Podman On Every System
+    path: sections/section-010/module-60/course-000.md
+  - type: reading
+    title: Linux, macOS And Windows
+    path: sections/section-010/module-60/course-010-linux-macos-and-windows.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-60/course-100-summary.md
+  - type: quiz
+    title: Podman On Every System Knowledge Check
+    path: sections/section-010/module-60/quiz.yaml
+    question_count: 6
+    pass_score: 70
+- id: module-020-01
+  title: Install On Fedora
+  description: Install Podman on Fedora, check the rootless setup and run a first container; check any installation.
   content:
   - type: reading
     title: Install Podman
-    path: sections/section-010/module-20/course-000.md
+    path: sections/section-020/00-introduction.md
+  - type: reading
+    title: Install On Fedora
+    path: sections/section-020/module-10/course-000.md
   - type: reading
     title: Install Podman On Fedora
-    path: sections/section-010/module-20/course-010-install-on-fedora.md
+    path: sections/section-020/module-10/course-010-install-on-fedora.md
   - type: reading
     title: Install Podman And Run A Rootless Container — Task
-    path: sections/section-010/module-20/labs/lab-01/question.md
+    path: sections/section-020/module-10/labs/lab-01/question.md
   - type: lab
     title: Install Podman And Run A Rootless Container
-    path: sections/section-010/module-20/labs/lab-01
+    path: sections/section-020/module-10/labs/lab-01
     difficulty: beginner
     estimated_duration: 10m
     topic: podman-install
@@ -94,42 +192,161 @@ modules:
       url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
   - type: reading
     title: Install Podman And Run A Rootless Container — Solution
-    path: sections/section-010/module-20/labs/lab-01/solution.md
+    path: sections/section-020/module-10/labs/lab-01/solution.md
   - type: reading
-    title: Podman On Other Systems
-    path: sections/section-010/module-20/course-020-other-systems.md
+    title: Check Any Installation
+    path: sections/section-020/module-10/course-020-check-any-installation.md
   - type: reading
     title: Summary
-    path: sections/section-010/module-20/course-100-summary.md
+    path: sections/section-020/module-10/course-100-summary.md
   - type: quiz
-    title: Install Podman Knowledge Check
-    path: sections/section-010/module-20/quiz.yaml
+    title: Install On Fedora Knowledge Check
+    path: sections/section-020/module-10/quiz.yaml
     question_count: 8
     pass_score: 70
-- id: module-010-03
-  title: First Look Around
-  description: Read the Podman version and host report, find the store and the search registries, and
-    follow an image through its life.
+- id: module-020-02
+  title: Install On Debian And Ubuntu
+  description: Install Podman on Ubuntu, check passt and the subordinate ID ranges, and install it on other
+    distributions.
+  content:
+  - type: reading
+    title: Install On Debian And Ubuntu
+    path: sections/section-020/module-20/course-000.md
+  - type: reading
+    title: Install Podman On Ubuntu
+    path: sections/section-020/module-20/course-010-install-on-ubuntu.md
+  - type: reading
+    title: Install Podman On Ubuntu For An Older Account — Task
+    path: sections/section-020/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Install Podman On Ubuntu For An Older Account
+    path: sections/section-020/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: podman-install
+    task_kind: build
+    learning_goals:
+    - Install Podman and passt on Ubuntu, add subordinate ID ranges for an existing account and run a first
+      rootless container.
+    tags:
+    - podman
+    - podman-install
+    resources:
+    - name: Podman installation instructions
+      url: https://podman.io/docs/installation
+    - name: Ubuntu podman package
+      url: https://packages.ubuntu.com/noble/podman
+    - name: podman-system-migrate(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html
+    - name: Podman rootless tutorial
+      url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
+  - type: reading
+    title: Install Podman On Ubuntu For An Older Account — Solution
+    path: sections/section-020/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Other Distributions
+    path: sections/section-020/module-20/course-020-other-distributions.md
+  - type: reading
+    title: Summary
+    path: sections/section-020/module-20/course-100-summary.md
+  - type: quiz
+    title: Install On Debian And Ubuntu Knowledge Check
+    path: sections/section-020/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+- id: module-020-03
+  title: Install On macOS
+  description: Install Podman on a Mac, run a Podman machine and connect Docker tools, files and ports.
+  content:
+  - type: reading
+    title: Install On macOS
+    path: sections/section-020/module-30/course-000.md
+  - type: reading
+    title: Install Podman On macOS
+    path: sections/section-020/module-30/course-010-install-podman-on-macos.md
+  - type: reading
+    title: Podman Machine On macOS
+    path: sections/section-020/module-30/course-020-podman-machine-on-macos.md
+  - type: reading
+    title: Docker Tools, Files And Ports
+    path: sections/section-020/module-30/course-030-docker-tools-files-and-ports.md
+  - type: reading
+    title: Summary
+    path: sections/section-020/module-30/course-100-summary.md
+  - type: quiz
+    title: Install On macOS Knowledge Check
+    path: sections/section-020/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+- id: module-020-04
+  title: Install On Windows
+  description: Prepare WSL 2 or Hyper-V, install Podman on Windows and run a Podman machine.
+  content:
+  - type: reading
+    title: Install On Windows
+    path: sections/section-020/module-40/course-000.md
+  - type: reading
+    title: Install Podman On Windows
+    path: sections/section-020/module-40/course-010-install-podman-on-windows.md
+  - type: reading
+    title: Podman Machine On Windows
+    path: sections/section-020/module-40/course-020-podman-machine-on-windows.md
+  - type: reading
+    title: Summary
+    path: sections/section-020/module-40/course-100-summary.md
+  - type: quiz
+    title: Install On Windows Knowledge Check
+    path: sections/section-020/module-40/quiz.yaml
+    question_count: 6
+    pass_score: 70
+- id: module-020-05
+  title: Podman Desktop
+  description: Install Podman Desktop and use it beside the podman command.
+  content:
+  - type: reading
+    title: Podman Desktop
+    path: sections/section-020/module-50/course-000.md
+  - type: reading
+    title: Install Podman Desktop
+    path: sections/section-020/module-50/course-010-install-podman-desktop.md
+  - type: reading
+    title: Work In Podman Desktop
+    path: sections/section-020/module-50/course-020-work-in-podman-desktop.md
+  - type: reading
+    title: Summary
+    path: sections/section-020/module-50/course-100-summary.md
+  - type: quiz
+    title: Podman Desktop Knowledge Check
+    path: sections/section-020/module-50/quiz.yaml
+    question_count: 6
+    pass_score: 70
+- id: module-030-01
+  title: Version, Info And A First Image
+  description: Read the Podman version and host report, find the store and the search registries, and follow
+    an image through its life.
   content:
   - type: reading
     title: First Look Around
-    path: sections/section-010/module-30/course-000.md
+    path: sections/section-030/00-introduction.md
+  - type: reading
+    title: Version, Info And A First Image
+    path: sections/section-030/module-10/course-000.md
   - type: reading
     title: Version And Info
-    path: sections/section-010/module-30/course-010-version-and-info.md
+    path: sections/section-030/module-10/course-010-version-and-info.md
   - type: reading
     title: Record The Podman Version, Store And Registries — Task
-    path: sections/section-010/module-30/labs/lab-01/question.md
+    path: sections/section-030/module-10/labs/lab-01/question.md
   - type: lab
     title: Record The Podman Version, Store And Registries
-    path: sections/section-010/module-30/labs/lab-01
+    path: sections/section-030/module-10/labs/lab-01
     difficulty: beginner
     estimated_duration: 10m
     topic: podman-info
     task_kind: build
     learning_goals:
-    - Read the client version, the store folder and the search registries with --format and save each
-      one in a file.
+    - Read the client version, the store folder and the search registries with --format and save each one in
+      a file.
     tags:
     - podman
     - podman-info
@@ -139,22 +356,116 @@ modules:
     - name: podman-info(1)
       url: https://docs.podman.io/en/latest/markdown/podman-info.1.html
     - name: containers-registries.conf(5)
-      url: https://github.com/containers/image/blob/main/docs/containers-registries.conf.5.md
+      url: https://github.com/containers/container-libs/blob/main/image/docs/containers-registries.conf.5.md
     - name: containers-storage.conf(5)
       url: https://github.com/containers/storage/blob/main/docs/containers-storage.conf.5.md
   - type: reading
     title: Record The Podman Version, Store And Registries — Solution
-    path: sections/section-010/module-30/labs/lab-01/solution.md
+    path: sections/section-030/module-10/labs/lab-01/solution.md
   - type: reading
     title: Pull, Run And Clean Up
-    path: sections/section-010/module-30/course-020-pull-run-and-clean-up.md
+    path: sections/section-030/module-10/course-020-pull-run-and-clean-up.md
   - type: reading
     title: Summary
-    path: sections/section-010/module-30/course-100-summary.md
+    path: sections/section-030/module-10/course-100-summary.md
   - type: quiz
-    title: First Look Around Knowledge Check
-    path: sections/section-010/module-30/quiz.yaml
+    title: Version, Info And A First Image Knowledge Check
+    path: sections/section-030/module-10/quiz.yaml
     question_count: 8
+    pass_score: 70
+- id: module-030-02
+  title: Configuration Files
+  description: Find the Podman settings files, see which copy wins and change a setting for your own user.
+  content:
+  - type: reading
+    title: Configuration Files
+    path: sections/section-030/module-20/course-000.md
+  - type: reading
+    title: Where Podman Reads Its Settings
+    path: sections/section-030/module-20/course-010-where-podman-reads-settings.md
+  - type: reading
+    title: Edit A User Copy
+    path: sections/section-030/module-20/course-020-edit-a-user-copy.md
+  - type: reading
+    title: Change Podman Settings For One User — Task
+    path: sections/section-030/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Change Podman Settings For One User
+    path: sections/section-030/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: podman-configuration
+    task_kind: build
+    learning_goals:
+    - Write user drop-in files for registries.conf and containers.conf that change the search registries, block a registry
+      and set the event logger, and check the result with podman info.
+    tags:
+    - podman
+    - podman-configuration
+    resources:
+    - name: containers-registries.conf(5)
+      url: https://github.com/containers/container-libs/blob/main/image/docs/containers-registries.conf.5.md
+    - name: containers.conf(5)
+      url: https://github.com/containers/container-libs/blob/main/common/docs/containers.conf.5.md
+    - name: podman-info(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-info.1.html
+  - type: reading
+    title: Change Podman Settings For One User — Solution
+    path: sections/section-030/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-030/module-20/course-100-summary.md
+  - type: quiz
+    title: Configuration Files Knowledge Check
+    path: sections/section-030/module-20/quiz.yaml
+    question_count: 6
+    pass_score: 70
+- id: module-030-03
+  title: Getting Help And Housekeeping
+  description: Find commands and options with --help and the man pages, tour podman system and read past events.
+  content:
+  - type: reading
+    title: Getting Help And Housekeeping
+    path: sections/section-030/module-30/course-000.md
+  - type: reading
+    title: Find Help
+    path: sections/section-030/module-30/course-010-find-help.md
+  - type: reading
+    title: System Commands And Events
+    path: sections/section-030/module-30/course-020-system-and-events.md
+  - type: reading
+    title: Read What Podman Did — Task
+    path: sections/section-030/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Read What Podman Did
+    path: sections/section-030/module-30/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: podman-events
+    task_kind: build
+    learning_goals:
+    - Run a short container, save its past events with podman events, record the event logger and find a podman
+      events option with --help.
+    tags:
+    - podman
+    - podman-events
+    resources:
+    - name: podman-events(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-events.1.html
+    - name: podman-system(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-system.1.html
+    - name: podman(1)
+      url: https://docs.podman.io/en/latest/markdown/podman.1.html
+  - type: reading
+    title: Read What Podman Did — Solution
+    path: sections/section-030/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-030/module-30/course-100-summary.md
+  - type: quiz
+    title: Getting Help And Housekeeping Knowledge Check
+    path: sections/section-030/module-30/quiz.yaml
+    question_count: 7
     pass_score: 70
   - type: quiz
     title: Final Domain Quiz

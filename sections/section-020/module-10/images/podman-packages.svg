@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">What sudo dnf install podman installs</title>
+  <desc id="desc">The dnf command installs the podman package from the Fedora repository. The podman package pulls in conmon, crun, netavark, aardvark-dns, passt with the pasta program, and containers-common with the shared settings files. After the install, the user student runs podman without sudo.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; }
+    .box, .ask, .ok, .drop, .blue { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .small { font-size: 12px; fill: #52606d; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="ask" x="40" y="40" width="230" height="50" rx="8"/>
+  <text x="155" y="70" text-anchor="middle" class="code">sudo dnf install -y podman</text>
+  <text x="155" y="112" text-anchor="middle" class="small">root rights: writes /usr/bin</text>
+  <path class="line" d="M270 65 H330" marker-end="url(#arrow)"/>
+  <rect class="blue" x="335" y="40" width="160" height="50" rx="8"/>
+  <text x="415" y="70" text-anchor="middle" class="code strong">podman</text>
+  <path class="line" d="M415 90 V140" marker-end="url(#arrow)"/>
+  <rect class="frame" x="40" y="145" width="780" height="110" rx="10"/>
+  <text x="56" y="166" class="label">installed with it</text>
+  <rect class="box" x="60" y="180" width="110" height="56" rx="8"/><text x="115" y="204" text-anchor="middle" class="code">conmon</text><text x="115" y="223" text-anchor="middle" class="small">monitor</text>
+  <rect class="box" x="185" y="180" width="110" height="56" rx="8"/><text x="240" y="204" text-anchor="middle" class="code">crun</text><text x="240" y="223" text-anchor="middle" class="small">runtime</text>
+  <rect class="box" x="310" y="180" width="110" height="56" rx="8"/><text x="365" y="204" text-anchor="middle" class="code">netavark</text><text x="365" y="223" text-anchor="middle" class="small">networks</text>
+  <rect class="box" x="435" y="180" width="120" height="56" rx="8"/><text x="495" y="204" text-anchor="middle" class="code">aardvark-dns</text><text x="495" y="223" text-anchor="middle" class="small">name lookups</text>
+  <rect class="box" x="570" y="180" width="100" height="56" rx="8"/><text x="620" y="204" text-anchor="middle" class="code">pasta</text><text x="620" y="223" text-anchor="middle" class="small">rootless network</text>
+  <rect class="box" x="685" y="180" width="120" height="56" rx="8"/><text x="745" y="204" text-anchor="middle" class="code" style="font-size: 11px">containers-common</text><text x="745" y="223" text-anchor="middle" class="small">settings files</text>
+  <rect class="ok" x="560" y="40" width="260" height="50" rx="8"/>
+  <text x="690" y="70" text-anchor="middle" class="code">student: podman run ...</text>
+  <text x="690" y="112" text-anchor="middle" class="small">no sudo from here on</text>
+  <path class="okline" d="M495 65 H555" marker-end="url(#arrowok)"/>
+  <text x="430" y="290" text-anchor="middle" class="small">Installing is the only step that needs root. Running containers does not.</text>
+</svg>

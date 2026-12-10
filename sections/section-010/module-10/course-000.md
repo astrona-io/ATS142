@@ -1,8 +1,6 @@
-# What Is Podman?
+# Containers And Images
 
-Podman is a free, open source tool that builds, runs and manages containers. Its name is short for "pod manager", because it can also group containers into pods. Podman runs on Linux, and on macOS and Windows it runs inside a small Linux virtual machine.
-
-Two things make Podman different from many other container tools. First, it has no daemon: there is no background service that must run before you can start a container. Second, it is rootless by default: a normal user runs containers without administrator rights. This module explains what these two ideas mean and why they matter.
+Podman is a free, open source tool that builds, runs and manages containers. Before you can see what makes Podman different, you need the three words every container tool uses: container, image and registry. This module explains them on a real Linux machine, without any tool-specific details.
 
 This module is reading only. It has no playground and no lab, so you can read it on any device.
 
@@ -10,14 +8,14 @@ This module is reading only. It has no playground and no lab, so you can read it
 
 After this module, you can:
 
-- explain what a container, an image and a registry are, and how they relate;
-- explain how Podman starts a container without a daemon, and what Podman, conmon and the container runtime each do;
-- explain what rootless means and why it limits the damage a broken container can do;
-- explain how Podman runs on Linux, and how `podman machine` runs it on macOS and Windows.
+- explain what a container is on a Linux machine, and which kernel features isolate and limit it;
+- explain how a container differs from a virtual machine;
+- explain what an image is, how its layers are shared and why the OCI format matters;
+- name the registry, repository and tag of an image, and explain when a digest is the better choice.
 
 ## How the module is laid out
 
-You start with **Containers And Images**, which explains what a container really is on a Linux machine and where its files come from. **No Daemon And No Root** then shows the programs that start a container and what changes when a normal user runs it. **Podman On Every System** closes the module with the ways Podman runs on Linux, macOS and Windows.
+You start with **A Container Is A Process**, which shows what a container really is on a Linux machine and why it needs a Linux kernel. **Images And Registries** then explains where the files of a container come from and how you name one exact image.
 
 ## Before you start
 

@@ -1,0 +1,149 @@
+# Knowledge check for section 010, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-010-04
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-010/module-40
+  title: The Containers Tool Family
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats142-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Say what Buildah and Skopeo are for.
+  source_readings:
+  - sections/section-010/module-40/course-010-build-and-move-images.md
+  prompt: You need to copy an image from one registry to another without running it or storing it locally. Which tool fits?
+  options:
+  - id: a
+    text: Buildah.
+    explanation: Buildah builds images.
+  - id: b
+    text: Skopeo, with `skopeo copy`.
+    explanation: Correct.
+  - id: c
+    text: CRI-O.
+    explanation: CRI-O runs containers for Kubernetes.
+  correct_option: b
+  explanation: Skopeo inspects and copies images directly between registries, directories and archives.
+- id: ats142-010-04-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Say what CRI-O is for.
+  source_readings:
+  - sections/section-010/module-40/course-010-build-and-move-images.md
+  prompt: Which program does the Kubernetes kubelet talk to through the Container Runtime Interface?
+  options:
+  - id: a
+    text: Podman.
+    explanation: Podman is a tool for people, not a CRI server.
+  - id: b
+    text: Skopeo.
+    explanation: Skopeo does not run containers.
+  - id: c
+    text: CRI-O.
+    explanation: Correct.
+  correct_option: c
+  explanation: CRI-O implements the Kubernetes Container Runtime Interface.
+- id: ats142-010-04-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why Buildah images appear in Podman.
+  source_readings:
+  - sections/section-010/module-40/course-010-build-and-move-images.md
+  prompt: You build an image with `buildah` as your normal user. Why does `podman images` show it at once?
+  options:
+  - id: a
+    text: Both tools use the same containers/storage library and the same per-user store.
+    explanation: Correct.
+  - id: b
+    text: Buildah pushes every image to a registry that Podman pulls from.
+    explanation: No registry is involved.
+  - id: c
+    text: Podman scans the whole disk for images.
+    explanation: Podman reads only its own store.
+  correct_option: a
+  explanation: The tools share storage per user, so no export or import step is needed.
+- id: ats142-010-04-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the settings file each library reads.
+  source_readings:
+  - sections/section-010/module-40/course-010-build-and-move-images.md
+  prompt: Which library reads `registries.conf` and `policy.json`?
+  options:
+  - id: a
+    text: containers/storage.
+    explanation: It reads `storage.conf`.
+  - id: b
+    text: containers/image.
+    explanation: Correct.
+  - id: c
+    text: containers/common.
+    explanation: It holds `containers.conf`.
+  correct_option: b
+  explanation: containers/image pulls and pushes images, so it reads the registry and trust settings.
+- id: ats142-010-04-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the OCI runtime and conmon.
+  source_readings:
+  - sections/section-010/module-40/course-020-under-podman-run.md
+  prompt: Which runtime does Podman use by default on Fedora?
+  options:
+  - id: a
+    text: runc.
+    explanation: runc is supported but is not the Fedora default.
+  - id: b
+    text: crun.
+    explanation: Correct. crun is written in C and is the default.
+  - id: c
+    text: conmon.
+    explanation: conmon is the monitor, not the runtime.
+  correct_option: b
+  explanation: crun is the default OCI runtime of Podman on Fedora and most other distributions.
+- id: ats142-010-04-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Say what aardvark-dns does.
+  source_readings:
+  - sections/section-010/module-40/course-020-under-podman-run.md
+  prompt: Two containers on a network you created with `podman network create` reach each other by name. Which program makes that work?
+  options:
+  - id: a
+    text: aardvark-dns.
+    explanation: Correct. It resolves container names on Podman networks.
+  - id: b
+    text: pasta.
+    explanation: pasta connects rootless containers to the outside network.
+  - id: c
+    text: Skopeo.
+    explanation: Skopeo works with images.
+  correct_option: a
+  explanation: aardvark-dns answers name lookups inside a Podman network.
+- id: ats142-010-04-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Say what pasta does.
+  source_readings:
+  - sections/section-010/module-40/course-020-under-podman-run.md
+  prompt: Which program gives rootless containers access to the outside network by default since Podman 5.0?
+  options:
+  - id: a
+    text: Netavark.
+    explanation: Netavark sets up networks, but rootless traffic to the outside goes through pasta.
+  - id: b
+    text: pasta, from the passt project.
+    explanation: Correct.
+  - id: c
+    text: conmon.
+    explanation: conmon watches the container.
+  correct_option: b
+  explanation: A normal user cannot create real network devices, so pasta copies traffic between the container and the host network.

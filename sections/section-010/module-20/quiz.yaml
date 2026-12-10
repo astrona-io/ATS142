@@ -1,4 +1,4 @@
-# Knowledge check for module 20. Contract: scripts/ci/question-bank.schema.json.
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
 # Keep question ids stable once published.
 schema_version: 1
 kind: question_bank
@@ -9,160 +9,141 @@ provenance: Original practice material written for this course; not official exa
 scope:
   type: module
   id: section-010/module-20
-  title: Install Podman
+  title: Where Podman Comes From
 placement:
   position: after
   reading: sections/section-010/module-20/course-100-summary.md
 questions:
-- id: ats142-010-02-q01
+- id: ats142-010-02-q09
   type: single_choice
   difficulty: beginner
-  learning_objective: Install Podman on Fedora.
+  learning_objective: Explain how Podman started as kpod inside CRI-O.
   source_readings:
-  - sections/section-010/module-20/course-010-install-on-fedora.md
-  prompt: You need Podman on a fresh Fedora machine. Which command installs it?
+  - sections/section-010/module-20/course-010-from-kpod-to-podman.md
+  prompt: Where did the code that became Podman first live?
   options:
   - id: a
-    text: sudo dnf install -y podman
-    explanation: Correct. dnf is the Fedora package manager, and installing needs root rights.
+    text: In CRI-O, as a command-line tool called kpod.
+    explanation: Correct. kpod was a tool for people inside the CRI-O project.
   - id: b
-    text: podman install
-    explanation: There is no such command, and the podman command does not exist yet.
+    text: In Docker, as a fork of the Docker command.
+    explanation: Podman is not a fork of Docker.
   - id: c
-    text: sudo apt-get install -y podman
-    explanation: apt-get is the package manager of Debian and Ubuntu, not Fedora.
+    text: In systemd, as a unit type for containers.
+    explanation: systemd support came later and is not where Podman started.
   correct_option: a
-  explanation: On Fedora, `sudo dnf install -y podman` installs Podman and the packages it depends on.
-- id: ats142-010-02-q02
+  explanation: Podman began as kpod inside CRI-O and moved into a repository of its own, named libpod, in November 2017.
+- id: ats142-010-02-q10
   type: single_choice
   difficulty: beginner
-  learning_objective: Name the programs installed with Podman.
+  learning_objective: Explain where the name Podman comes from.
   source_readings:
-  - sections/section-010/module-20/course-010-install-on-fedora.md
-  prompt: Which installed program asks the Linux kernel to create the container?
+  - sections/section-010/module-20/course-010-from-kpod-to-podman.md
+  prompt: What does the name Podman stand for?
   options:
   - id: a
-    text: aardvark-dns
-    explanation: aardvark-dns answers name lookups inside container networks.
+    text: Portable Docker manager.
+    explanation: Podman has nothing to do with managing Docker.
   - id: b
-    text: crun
-    explanation: Correct. crun is the container runtime.
+    text: Pod manager.
+    explanation: Correct. Podman can group containers into pods, like Kubernetes.
   - id: c
-    text: netavark
-    explanation: netavark creates container networks.
+    text: Process daemon manager.
+    explanation: Podman has no daemon.
   correct_option: b
-  explanation: crun is the runtime that creates the container; conmon watches it, netavark and aardvark-dns handle networking.
-- id: ats142-010-02-q03
+  explanation: Podman is short for "pod manager", after the Kubernetes idea of a pod.
+- id: ats142-010-02-q11
   type: single_choice
   difficulty: beginner
-  learning_objective: Check the rootless setup.
+  learning_objective: Name the main milestones of Podman.
   source_readings:
-  - sections/section-010/module-20/course-010-install-on-fedora.md
-  prompt: What do /etc/subuid and /etc/subgid hold?
+  - sections/section-010/module-20/course-010-from-kpod-to-podman.md
+  prompt: Which release was the first stable version of Podman, and when did it come out?
   options:
   - id: a
-    text: The passwords of users who may run Podman.
-    explanation: Passwords live in /etc/shadow, not in these files.
+    text: Podman 1.0, in January 2019.
+    explanation: Correct.
   - id: b
-    text: The list of registries Podman searches for short image names.
-    explanation: Registries are set in /etc/containers/registries.conf.
+    text: Podman 2.0, in July 2020.
+    explanation: 2.0 added the REST API; it was not the first stable release.
   - id: c
-    text: The ranges of extra user and group IDs each user may use in rootless containers.
-    explanation: Correct. Podman maps the IDs inside a container into this range.
+    text: Podman 0.2.1, in February 2018.
+    explanation: That was an early test release.
+  correct_option: a
+  explanation: Podman 1.0 came out in January 2019, and RHEL 8 shipped Podman in May 2019.
+- id: ats142-010-02-q12
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the design choices of Podman.
+  source_readings:
+  - sections/section-010/module-20/course-010-from-kpod-to-podman.md
+  prompt: Which design choice has Podman had since its early days?
+  options:
+  - id: a
+    text: A root daemon that all clients share.
+    explanation: Podman avoids a daemon on purpose.
+  - id: b
+    text: A fork and exec model with no daemon, and rootless containers.
+    explanation: Correct. These choices still define Podman.
+  - id: c
+    text: A graphical interface as the main way to use it.
+    explanation: Podman is a command-line tool first.
+  correct_option: b
+  explanation: Podman starts containers as children of normal processes, with no daemon, and runs them as normal users.
+- id: ats142-010-02-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the CNCF maturity levels.
+  source_readings:
+  - sections/section-010/module-20/course-020-podman-in-the-cncf.md
+  prompt: Which CNCF maturity level did the Podman projects join at first?
+  options:
+  - id: a
+    text: Graduated.
+    explanation: Graduated is the highest level and comes last.
+  - id: b
+    text: Incubating.
+    explanation: Incubating is the middle level.
+  - id: c
+    text: Sandbox.
+    explanation: Correct. They were accepted into the CNCF Sandbox in January 2025.
   correct_option: c
-  explanation: Each line gives a user, a first ID and a count of IDs that rootless containers may use.
-- id: ats142-010-02-q04
+  explanation: 'The CNCF has three levels: Sandbox, Incubating and Graduated. The Podman projects joined as Sandbox projects.'
+- id: ats142-010-02-q14
   type: single_choice
   difficulty: beginner
-  learning_objective: Check the rootless setup.
+  learning_objective: Name the Podman projects that joined the CNCF.
   source_readings:
-  - sections/section-010/module-20/course-010-install-on-fedora.md
-  prompt: Which command prints true when Podman runs as your own user?
+  - sections/section-010/module-20/course-020-podman-in-the-cncf.md
+  prompt: Which group of projects applied to the CNCF together in November 2024?
   options:
   - id: a
-    text: podman info --format '{{.Host.Security.Rootless}}'
-    explanation: Correct. The field reports whether Podman runs rootless.
+    text: Podman Container Tools, Podman Desktop, bootc and composefs.
+    explanation: Correct.
   - id: b
-    text: podman --version
-    explanation: This prints only the version.
+    text: Podman, Docker, containerd and CRI-O.
+    explanation: Docker and containerd are not part of this group.
   - id: c
-    text: getenforce
-    explanation: This prints the SELinux mode.
+    text: Only Podman Desktop.
+    explanation: Four projects applied together.
   correct_option: a
-  explanation: podman info reports host details; --format picks the Rootless field.
-- id: ats142-010-02-q05
+  explanation: Podman Container Tools (Podman, Buildah, Skopeo and the shared libraries), Podman Desktop, bootc and composefs applied together.
+- id: ats142-010-02-q15
   type: single_choice
   difficulty: beginner
-  learning_objective: Run a first rootless container.
+  learning_objective: Explain what the CNCF move changed.
   source_readings:
-  - sections/section-010/module-20/course-010-install-on-fedora.md
-  prompt: You run `podman run --name hello quay.io/podman/hello:latest` and the program ends. How do you see the stopped container?
+  - sections/section-010/module-20/course-020-podman-in-the-cncf.md
+  prompt: What changed for a Podman user when the repositories moved to the CNCF-owned `podman-container-tools` organization?
   options:
   - id: a
-    text: sudo podman ps -a
-    explanation: That reads root's store, not yours.
+    text: The license changed from Apache License 2.0 to a paid license.
+    explanation: Podman stays under the Apache License 2.0.
   - id: b
-    text: podman ps -a
-    explanation: Correct. -a lists stopped containers too.
+    text: Every command was renamed.
+    explanation: No command changed.
   - id: c
-    text: podman ps
-    explanation: Without -a, podman ps lists only running containers.
-  correct_option: b
-  explanation: A stopped container stays in the store; podman ps -a lists it.
-- id: ats142-010-02-q06
-  type: single_choice
-  difficulty: intermediate
-  learning_objective: Run a first rootless container.
-  source_readings:
-  - sections/section-010/module-20/course-010-install-on-fedora.md
-  prompt: A container you started as student is missing from `sudo podman ps -a`. Why?
-  options:
-  - id: a
-    text: The container was removed when it stopped.
-    explanation: It still appears in podman ps -a as student.
-  - id: b
-    text: SELinux hides containers from root.
-    explanation: SELinux does not hide containers from podman ps.
-  - id: c
-    text: Root has its own container store, separate from student's store.
-    explanation: Correct. Each user has their own store.
+    text: The home of the source code changed; the commands and the license stayed the same.
+    explanation: Correct.
   correct_option: c
-  explanation: Rootless containers live in the user's home directory; root's store is /var/lib/containers/storage.
-- id: ats142-010-02-q07
-  type: single_choice
-  difficulty: beginner
-  learning_objective: Install Podman on macOS and Windows.
-  source_readings:
-  - sections/section-010/module-20/course-020-other-systems.md
-  prompt: You installed Podman on a Mac. What do you run once before your first container?
-  options:
-  - id: a
-    text: podman machine init, then podman machine start
-    explanation: Correct. Containers need a Linux kernel, so Podman creates a Linux virtual machine.
-  - id: b
-    text: sudo systemctl start podman
-    explanation: There is no Podman daemon to start, and macOS has no systemctl.
-  - id: c
-    text: Nothing; containers run directly on the macOS kernel.
-    explanation: Containers need a Linux kernel.
-  correct_option: a
-  explanation: podman machine init creates the Linux virtual machine and podman machine start boots it.
-- id: ats142-010-02-q08
-  type: single_choice
-  difficulty: beginner
-  learning_objective: Install Podman on macOS and Windows.
-  source_readings:
-  - sections/section-010/module-20/course-020-other-systems.md
-  prompt: After a restart of a Windows computer, `podman run` fails to connect. What is missing?
-  options:
-  - id: a
-    text: podman machine init must run again.
-    explanation: init is needed only once.
-  - id: b
-    text: The Podman machine is stopped; run podman machine start.
-    explanation: Correct. The machine must be started after each restart.
-  - id: c
-    text: Podman must be installed again.
-    explanation: The installation stays.
-  correct_option: b
-  explanation: podman machine init runs once; podman machine start runs after every restart.
+  explanation: The move changed where the code lives and who owns the project, not how you use Podman.

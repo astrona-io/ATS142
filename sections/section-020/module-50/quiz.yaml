@@ -1,0 +1,130 @@
+# Knowledge check for section 020, module 50. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-020-05
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-020/module-50
+  title: Podman Desktop
+placement:
+  position: after
+  reading: sections/section-020/module-50/course-100-summary.md
+questions:
+- id: ats142-020-05-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what Podman Desktop is and how it relates to Podman.
+  source_readings:
+  - sections/section-020/module-50/course-020-work-in-podman-desktop.md
+  prompt: You start a container in Podman Desktop. What does `podman ps -a` show?
+  options:
+  - id: a
+    text: Nothing; the app has its own engine.
+    explanation: Podman Desktop uses the same engine.
+  - id: b
+    text: The same container, because both talk to the same engine.
+    explanation: Correct.
+  - id: c
+    text: Only containers started from the command line.
+    explanation: Both tools see every container of the engine.
+  correct_option: b
+  explanation: Podman Desktop is a graphical client for the Podman engine.
+- id: ats142-020-05-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install Podman Desktop on macOS, Windows and Linux.
+  source_readings:
+  - sections/section-020/module-50/course-010-install-podman-desktop.md
+  prompt: How does the Podman Desktop project recommend installing it on macOS?
+  options:
+  - id: a
+    text: The .dmg disk image, dragged into Applications.
+    explanation: Correct.
+  - id: b
+    text: brew install --cask podman-desktop
+    explanation: The cask exists but is not recommended.
+  - id: c
+    text: A Flatpak from Flathub.
+    explanation: Flatpak is the Linux package.
+  correct_option: a
+  explanation: The .dmg holds one app for Apple silicon and Intel Macs.
+- id: ats142-020-05-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install Podman Desktop on macOS, Windows and Linux.
+  source_readings:
+  - sections/section-020/module-50/course-010-install-podman-desktop.md
+  prompt: You installed the Podman Desktop Flatpak on Linux, but it finds no Podman. What is missing?
+  options:
+  - id: a
+    text: A Podman machine.
+    explanation: Linux needs no Podman machine.
+  - id: b
+    text: The podman package from your distribution.
+    explanation: Correct. The Flatpak does not bring Podman.
+  - id: c
+    text: The Kind extension.
+    explanation: Kind creates Kubernetes clusters; it does not install Podman.
+  correct_option: b
+  explanation: Install Podman from your distribution first.
+- id: ats142-020-05-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Finish the onboarding of Podman Desktop.
+  source_readings:
+  - sections/section-020/module-50/course-010-install-podman-desktop.md
+  prompt: Which step is part of the first-start onboarding on macOS and Windows?
+  options:
+  - id: a
+    text: Create and start a Podman machine.
+    explanation: Correct.
+  - id: b
+    text: Delete every existing container.
+    explanation: The onboarding does not delete anything.
+  - id: c
+    text: Switch the machine provider to QEMU.
+    explanation: The onboarding does not change the provider.
+  correct_option: a
+  explanation: The onboarding installs Podman if needed, creates a machine and offers kubectl and Compose.
+- id: ats142-020-05-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find your way through the main pages.
+  source_readings:
+  - sections/section-020/module-50/course-020-work-in-podman-desktop.md
+  prompt: Podman Desktop shows an empty Containers page on a Mac where you ran containers yesterday. What is the likely cause?
+  options:
+  - id: a
+    text: The containers were deleted by the app.
+    explanation: The app does not delete containers by itself.
+  - id: b
+    text: The Podman machine is stopped.
+    explanation: Correct. Start it under Settings > Resources.
+  - id: c
+    text: The Compose extension is missing.
+    explanation: Compose is not needed to list containers.
+  correct_option: b
+  explanation: On macOS and Windows, the containers live in the Podman machine.
+- id: ats142-020-05-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what extensions add.
+  source_readings:
+  - sections/section-020/module-50/course-020-work-in-podman-desktop.md
+  prompt: Which built-in extension creates a small Kubernetes cluster on your computer?
+  options:
+  - id: a
+    text: Registries
+    explanation: It manages registries.
+  - id: b
+    text: Kind
+    explanation: Correct. Minikube does the same job.
+  - id: c
+    text: Compose
+    explanation: It runs Compose files.
+  correct_option: b
+  explanation: Kind and Minikube create local Kubernetes clusters.
