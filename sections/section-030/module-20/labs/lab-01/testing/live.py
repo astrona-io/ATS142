@@ -14,7 +14,9 @@ def registries(run):
 
 if wants('search-registries'):
     assert 'unqualified-search-registries' in user_settings('registries.conf'), '~/.config/containers/registries.conf does not set unqualified-search-registries'
-    assert registries(podman).get('search') == ['quay.io'], "student's Podman must search only quay.io"
+    found = registries(podman).get('search')
+    debug = command(['sh', '-c', 'ls -l /etc/containers /etc/containers/registries.conf.d /usr/share/containers /usr/share/containers/registries.conf.d; grep -rn unqualified /etc/containers /usr/share/containers; rpm -q containers-common'], success=False)
+    assert found == ['quay.io'], f"student's Podman must search only quay.io (DEBUG {found} {debug.stdout} {debug.stderr})"
     assert registries(root_podman).get('search') != ['quay.io'], "Root's search registries changed; edit only student's own file"
 
 if wants('blocked-docker-io'):
