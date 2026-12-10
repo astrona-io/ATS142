@@ -466,8 +466,7 @@ def registries(run):
 if wants('search-registries'):
     user_settings('unqualified-search-registries')
     found = registries(podman).get('search')
-    debug = command(['sh', '-c', 'ls -l /etc/containers /etc/containers/registries.conf.d /usr/share/containers /usr/share/containers/registries.conf.d; grep -rn unqualified /etc/containers /usr/share/containers; rpm -q containers-common'], success=False)
-    assert found == ['quay.io'], f"student's Podman must search only quay.io (DEBUG {found} {debug.stdout} {debug.stderr})"
+    assert found == ['quay.io'], "student's Podman must search only quay.io"
     assert registries(root_podman).get('search') != ['quay.io'], "Root's search registries changed; edit only student's own file"
 
 if wants('blocked-docker-io'):
@@ -480,9 +479,6 @@ if wants('blocked-docker-io'):
 
 if wants('events-logger'):
     user_settings('events_logger')
-    found = podman('info', '--format', '{{.Host.EventLogger}}').stdout.strip()
-    debug = command(['sh', '-c', 'head -50 /usr/share/containers/*.conf.d/* /usr/share/containers/registries.conf.d/00-vendor.conf; ls -la /etc/containers/containers.conf.d /usr/share/containers/containers.conf.d'], success=False)
-    assert found == 'file', f'DEBUG {found} {debug.stdout} {debug.stderr}'
     assert podman('info', '--format', '{{.Host.EventLogger}}').stdout.strip() == 'file', "student's Podman must write events to a file"
     assert root_podman('info', '--format', '{{.Host.EventLogger}}').stdout.strip() != 'file', "Root's event logger changed; edit only student's own file"
 ASTRONA_LAB_FILE

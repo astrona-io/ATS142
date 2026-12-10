@@ -1,11 +1,11 @@
 ---
 title: Terminal walkthrough
 order: 10
-summary: Write a user registries.conf and a user containers.conf in ~/.config/containers, then check each change with podman info.
+summary: Write two small drop-in files under ~/.config/containers, then check each change with podman info.
 ---
 # Change Podman Settings For One User — Solution
 
-You solve this lab with two small files in `~/.config/containers` and a few `podman info` commands. Keep `astrona submit --watch` running in a second terminal: it grades the lab again and again while you work and records nothing. Each check below turns green as you finish its task.
+You solve this lab with two small drop-in files under `~/.config/containers` and a few `podman info` commands. Keep `astrona submit --watch` running in a second terminal: it grades the lab again and again while you work and records nothing. Each check below turns green as you finish its task.
 
 ## Step 1: look at the starting state
 
@@ -17,17 +17,17 @@ podman info --format '{{.Host.EventLogger}}'
 command ls ~/.config/containers
 ```
 
-The first command prints the search registries from the system file, the second prints `journald`, and the last one shows that you have no `registries.conf` or `containers.conf` of your own. Every check fails at this point.
+The first command prints the search registries from the system files, the second prints `journald`, and the last one shows that you have no settings files of your own. Every check fails at this point.
 
 ## Step 2: search only quay.io (check `search-registries`)
 
-Write your own `registries.conf`. Add the blocked registry in the same file, because the next step needs it too. First create the folder:
+Write a drop-in file for `registries.conf`. On Fedora, the search list comes from the system drop-in file `/usr/share/containers/registries.conf.d/00-vendor.conf`, and Podman reads drop-in files after every main file. A user `registries.conf` alone would therefore not change the list. Your drop-in file must sort after `00-vendor.conf`, so give it a name that starts with a higher number. Add the blocked registry in the same file, because the next step needs it too. First create the folder:
 
 ```sh
-mkdir -p ~/.config/containers
+mkdir -p ~/.config/containers/registries.conf.d
 ```
 
-Save this as `~/.config/containers/registries.conf`:
+Save this as `~/.config/containers/registries.conf.d/50-probe.conf`:
 
 ```toml
 unqualified-search-registries = ["quay.io"]
@@ -59,7 +59,13 @@ The JSON shows `"Blocked": true` for `docker.io`, and the pull fails with an err
 
 ## Step 4: write events to a file (check `events-logger`)
 
-Write your own `containers.conf` with one key in the `[engine]` table. Save this as `~/.config/containers/containers.conf`:
+Write a drop-in file for `containers.conf` with one key in the `[engine]` table. First create the folder:
+
+```sh
+mkdir -p ~/.config/containers/containers.conf.d
+```
+
+Save this as `~/.config/containers/containers.conf.d/50-probe.conf`:
 
 ```toml
 [engine]

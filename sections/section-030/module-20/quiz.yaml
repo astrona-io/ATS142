@@ -39,7 +39,7 @@ questions:
   learning_objective: Explain which copy of a settings file wins.
   source_readings:
   - sections/section-030/module-20/course-010-where-podman-reads-settings.md
-  prompt: containers.conf exists in /usr/share/containers, /etc/containers and ~/.config/containers. Which copy wins for your rootless Podman?
+  prompt: containers.conf exists in /usr/share/containers, /etc/containers and ~/.config/containers. Which copy does your rootless Podman use as its main file?
   options:
   - id: a
     text: /usr/share/containers/containers.conf
@@ -74,7 +74,7 @@ questions:
 - id: ats142-030-02-q04
   type: single_choice
   difficulty: beginner
-  learning_objective: Write a user registries.conf.
+  learning_objective: Write a user drop-in file for registries.conf.
   source_readings:
   - sections/section-030/module-20/course-020-edit-a-user-copy.md
   prompt: Which lines make your rootless Podman search only quay.io for short names?
@@ -83,7 +83,7 @@ questions:
     text: search = "quay.io" in containers.conf
     explanation: That key does not exist there.
   - id: b
-    text: unqualified-search-registries = ["quay.io"] in ~/.config/containers/registries.conf
+    text: unqualified-search-registries = ["quay.io"] in ~/.config/containers/registries.conf.d/50-probe.conf
     explanation: Correct.
   - id: c
     text: location = "quay.io" in /usr/share/containers/storage.conf
@@ -93,22 +93,22 @@ questions:
 - id: ats142-030-02-q05
   type: single_choice
   difficulty: beginner
-  learning_objective: Write a user registries.conf.
+  learning_objective: Write a user drop-in file for registries.conf.
   source_readings:
   - sections/section-030/module-20/course-020-edit-a-user-copy.md
-  prompt: You wrote ~/.config/containers/registries.conf. What happens to the system file /etc/containers/registries.conf for your user?
+  prompt: On Fedora, you set unqualified-search-registries in ~/.config/containers/registries.conf, but podman info still shows the old list. Why?
   options:
   - id: a
-    text: Podman merges both files.
-    explanation: A user copy replaces the system file.
+    text: Root must restart the Podman daemon first.
+    explanation: Podman has no daemon; each command reads the files again.
   - id: b
-    text: Podman ignores it, and the system drop-in folder too.
-    explanation: Correct.
+    text: The system drop-in file 00-vendor.conf is read after every main file and sets the list again.
+    explanation: Correct. Put the key in your own drop-in file with a name that sorts after it.
   - id: c
-    text: Podman reads it first and then yours.
-    explanation: Only one main file is used.
+    text: Podman never reads files in the home folder.
+    explanation: Rootless Podman reads them; root's Podman does not.
   correct_option: b
-  explanation: Copy any system setting you still need into your own file.
+  explanation: A key in a drop-in file wins over the same key in any main file.
 - id: ats142-030-02-q06
   type: single_choice
   difficulty: beginner

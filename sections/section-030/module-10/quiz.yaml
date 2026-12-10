@@ -77,13 +77,13 @@ questions:
   learning_objective: Find the search registries.
   source_readings:
   - sections/section-030/module-10/course-010-version-and-info.md
-  prompt: Which file sets the registries Podman searches for a short image name?
+  prompt: Which settings file, with its drop-in files, sets the registries Podman searches for a short image name?
   options:
   - id: a
-    text: /etc/containers/registries.conf
+    text: registries.conf
     explanation: Correct. The key is unqualified-search-registries.
   - id: b
-    text: /etc/containers/policy.json
+    text: policy.json
     explanation: That file sets image signature rules.
   - id: c
     text: /etc/hosts

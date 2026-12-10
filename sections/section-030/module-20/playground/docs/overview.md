@@ -18,13 +18,20 @@ podman info --format '{{.Host.EventLogger}}'
 
 ## Suggested exercises
 
-Write your own `registries.conf`. First create the folder:
+Look at the system drop-in files, and find the one that sets the search registries:
 
 ```sh
-mkdir -p ~/.config/containers
+command ls /usr/share/containers/registries.conf.d
+grep -r unqualified-search-registries /usr/share/containers
 ```
 
-Save this as `~/.config/containers/registries.conf`:
+Write your own drop-in file for `registries.conf`, with a name that sorts after the system one. First create the folder:
+
+```sh
+mkdir -p ~/.config/containers/registries.conf.d
+```
+
+Save this as `~/.config/containers/registries.conf.d/50-probe.conf`:
 
 ```toml
 unqualified-search-registries = ["quay.io"]
@@ -41,7 +48,13 @@ podman info --format '{{.Registries.search}}'
 podman pull docker.io/library/busybox:1.37.0
 ```
 
-Write your own `containers.conf`. Save this as `~/.config/containers/containers.conf`:
+Write your own drop-in file for `containers.conf`. First create the folder:
+
+```sh
+mkdir -p ~/.config/containers/containers.conf.d
+```
+
+Save this as `~/.config/containers/containers.conf.d/50-probe.conf`:
 
 ```toml
 [engine]
@@ -58,7 +71,7 @@ sudo podman info --format '{{.Host.EventLogger}}'
 Undo both changes:
 
 ```sh
-rm ~/.config/containers/registries.conf ~/.config/containers/containers.conf
+rm ~/.config/containers/registries.conf.d/50-probe.conf ~/.config/containers/containers.conf.d/50-probe.conf
 podman info --format '{{.Registries.search}}'
 ```
 
@@ -67,3 +80,4 @@ podman info --format '{{.Registries.search}}'
 > [!WARNING]
 > - Do not edit files in `/usr/share/containers`. A package update replaces them.
 > - `sudo podman` ignores your files in `~/.config/containers`.
+> - A key in a user main file loses against a system drop-in file. Use a drop-in file of your own.

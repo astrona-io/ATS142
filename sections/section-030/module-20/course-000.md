@@ -7,13 +7,13 @@ Podman has no daemon with one central setting. Each `podman` command reads a few
 After this module, you can:
 
 - name the four settings files of Podman and what each one decides;
-- find the system and user copies of each file, and explain which copy wins;
-- write a user `registries.conf` that sets the search registries and blocks a registry;
-- write a user `containers.conf` and check every change with `podman info`.
+- find the system and user copies of each file, and explain the order in which Podman reads main files and drop-in files;
+- write a user drop-in file for `registries.conf` that sets the search registries and blocks a registry;
+- write a user drop-in file for `containers.conf` and check every change with `podman info`.
 
 ## How the module is laid out
 
-You start with **Where Podman Reads Its Settings**, which names the files, their places and the rules between them. **Edit A User Copy** then writes your own `registries.conf` and `containers.conf`. A graded lab follows right after it.
+You start with **Where Podman Reads Its Settings**, which names the files, their places and the rules between them. **Edit A User Copy** then writes your own drop-in files for `registries.conf` and `containers.conf`. A graded lab follows right after it.
 
 ## Before you start
 

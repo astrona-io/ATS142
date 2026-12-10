@@ -4,4 +4,4 @@ learning_objectives:
 ---
 # Prerequisites
 
-You work in the terminal of the lab virtual machine as `student`. You need to know how to create a folder, how to write a small text file with an editor or with `cat` and a here document, and how to run `podman info`.
+You work in the terminal of the lab virtual machine as `student`. You need to know how to create a folder, how to write a small text file with an editor, and how to run `podman info`.

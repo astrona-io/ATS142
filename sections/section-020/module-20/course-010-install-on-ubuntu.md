@@ -11,7 +11,7 @@ sudo apt-get update
 sudo apt-get install -y podman
 ```
 
-The `podman` package depends on the programs it cannot work without: `conmon`, an OCI runtime (`crun` or `runc`) and `golang-github-containers-common`, which holds the shared settings files in `/etc/containers`. It also recommends more packages, and `apt-get` installs recommended packages by default. On Ubuntu 24.04 these include:
+The `podman` package depends on the programs it cannot work without: `conmon`, an OCI runtime (`crun` or `runc`) and `golang-github-containers-common`, which holds the shared settings files of Podman and its sister tools. It also recommends more packages, and `apt-get` installs recommended packages by default. On Ubuntu 24.04 these include:
 
 - `passt`, which gives Podman the `pasta` program for rootless networking;
 - `slirp4netns`, the older rootless networking program;

@@ -40,11 +40,11 @@ The `-y` flag answers yes to the question "Is this ok?". `dnf` installs the `pod
 - `crun`, the container runtime that asks the kernel to create the container;
 - `netavark` and `aardvark-dns`, which create container networks and answer name lookups inside them;
 - `passt`, which gives rootless containers their network connection (its program is called `pasta`);
-- `containers-common`, the shared configuration files in `/etc/containers`.
+- `containers-common`, the shared settings files. On Fedora they sit in `/usr/share/containers`, and `/etc/containers` is left for the administrator.
 
 This is the only step that needs `sudo`. From now on, you run Podman as yourself.
 
-![Diagram: sudo dnf install -y podman installs podman with conmon, crun, netavark, aardvark-dns, pasta and the files in /etc/containers; after that, student runs podman without sudo](images/podman-packages.svg)
+![Diagram: sudo dnf install -y podman installs podman with conmon, crun, netavark, aardvark-dns, pasta and the containers-common settings files; after that, student runs podman without sudo](images/podman-packages.svg)
 
 The drawing shows the package and the programs that come with it. Only the install needs root.
 

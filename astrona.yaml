@@ -356,7 +356,7 @@ modules:
     - name: podman-info(1)
       url: https://docs.podman.io/en/latest/markdown/podman-info.1.html
     - name: containers-registries.conf(5)
-      url: https://github.com/containers/image/blob/main/docs/containers-registries.conf.5.md
+      url: https://github.com/containers/container-libs/blob/main/image/docs/containers-registries.conf.5.md
     - name: containers-storage.conf(5)
       url: https://github.com/containers/storage/blob/main/docs/containers-storage.conf.5.md
   - type: reading
@@ -397,16 +397,16 @@ modules:
     topic: podman-configuration
     task_kind: build
     learning_goals:
-    - Write a user registries.conf and containers.conf that change the search registries, block a registry
+    - Write user drop-in files for registries.conf and containers.conf that change the search registries, block a registry
       and set the event logger, and check the result with podman info.
     tags:
     - podman
     - podman-configuration
     resources:
     - name: containers-registries.conf(5)
-      url: https://github.com/containers/image/blob/main/docs/containers-registries.conf.5.md
+      url: https://github.com/containers/container-libs/blob/main/image/docs/containers-registries.conf.5.md
     - name: containers.conf(5)
-      url: https://github.com/containers/common/blob/main/docs/containers.conf.5.md
+      url: https://github.com/containers/container-libs/blob/main/common/docs/containers.conf.5.md
     - name: podman-info(1)
       url: https://docs.podman.io/en/latest/markdown/podman-info.1.html
   - type: reading

@@ -67,7 +67,7 @@ questions:
     text: The OCI runtime that starts containers.
     explanation: That is crun or runc.
   - id: c
-    text: The settings files in /etc/containers.
+    text: The shared settings files, such as registries.conf.
     explanation: Those come from golang-github-containers-common.
   correct_option: a
   explanation: pasta copies traffic between a rootless container and the host, because a normal user cannot create real network devices.

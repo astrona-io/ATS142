@@ -65,7 +65,7 @@ questions:
     explanation: Passwords live in /etc/shadow, not in these files.
   - id: b
     text: The list of registries Podman searches for short image names.
-    explanation: Registries are set in /etc/containers/registries.conf.
+    explanation: Registries are set in registries.conf.
   - id: c
     text: The ranges of extra user and group IDs each user may use in rootless containers.
     explanation: Correct. Podman maps the IDs inside a container into this range.

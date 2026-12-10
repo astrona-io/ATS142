@@ -46,7 +46,7 @@ testing:
 validation:
   scripts:
   - name: search-registries
-    description: student's Podman searches only quay.io for short names, set in a user registries.conf; root's list is unchanged
+    description: student's Podman searches only quay.io for short names, set in a user drop-in file; root's list is unchanged
     type: file
     source: vm/validate-search-registries.sh
     points: 4
@@ -56,7 +56,7 @@ validation:
     source: vm/validate-blocked-docker-io.sh
     points: 3
   - name: events-logger
-    description: student's Podman writes events to a file, set in a user containers.conf; root still uses its own setting
+    description: student's Podman writes events to a file, set in a user drop-in file; root still uses its own setting
     type: file
     source: vm/validate-events-logger.sh
     points: 3

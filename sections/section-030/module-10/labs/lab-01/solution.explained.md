@@ -17,7 +17,7 @@ This page explains where each value comes from and why the commands print exactl
 
 The graph root comes from the storage configuration. For a rootless user, the default is `~/.local/share/containers/storage`, so Podman writes only to folders that `student` owns. Root uses `/var/lib/containers/storage`. That is why the task says to work as `student`: `sudo podman info` would report root's store.
 
-The search registries come from `unqualified-search-registries` in `/etc/containers/registries.conf`, or from `~/.config/containers/registries.conf` when that file exists. Podman uses them, in order, when an image name has no registry.
+The search registries come from `unqualified-search-registries` in `registries.conf` or one of its drop-in files; on Fedora, the system drop-in file `/usr/share/containers/registries.conf.d/00-vendor.conf` sets it. Podman uses them, in order, when an image name has no registry.
 
 The client version is the version of the `podman` program you run. On Linux there is no server part, because no daemon exists.
 

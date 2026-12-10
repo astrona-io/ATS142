@@ -70,7 +70,7 @@ The drawing shows the two stores side by side. The same image can exist in both,
 
 ## Which registries Podman searches
 
-A registry is a server that stores images, such as `quay.io` or `docker.io`. A full image name starts with the registry: `quay.io/podman/hello:latest`. A short name such as `hello` leaves the registry out, and Podman must choose one. The list it chooses from is the search list in `/etc/containers/registries.conf`, under the key `unqualified-search-registries`. Print the list, one registry per line:
+A registry is a server that stores images, such as `quay.io` or `docker.io`. A full image name starts with the registry: `quay.io/podman/hello:latest`. A short name such as `hello` leaves the registry out, and Podman must choose one. The list it chooses from is the search list, the key `unqualified-search-registries` in the settings file `registries.conf` or in one of its drop-in files. On Fedora, the list sits in `/usr/share/containers/registries.conf.d/00-vendor.conf`. Print the list, one registry per line:
 
 ```sh
 podman info --format '{{range index .Registries "search"}}{{.}}{{"\n"}}{{end}}'
@@ -82,7 +82,7 @@ registry.access.redhat.com
 docker.io
 ```
 
-The template walks through the list (`range`) and prints each entry followed by a new line. Fedora searches its own registries first. Other systems ship other lists, so always check yours. A user can also write a personal `~/.config/containers/registries.conf`, which replaces the system file for that user.
+The template walks through the list (`range`) and prints each entry followed by a new line. Fedora searches its own registries first. Other systems ship other lists, so always check yours. A user can change the list for their own Podman with a small settings file in the home folder; the module on configuration files shows how.
 
 Because the same short name can exist on several registries, Podman asks you which one to use when it runs in a terminal. This course always writes full image names, so you never need to answer that question.
 
@@ -108,4 +108,4 @@ You can now read the version, the store folder and the search registries, and yo
 > - Field names in `--format` are case-sensitive: `{{.Store.GraphRoot}}` works, `{{.store.graphroot}}` fails.
 > - Use single quotes around a template, so the shell does not change `{{` or `"`.
 > - `sudo podman info` describes root's store, not yours. Run `podman info` as yourself.
-> - A personal `~/.config/containers/registries.conf` replaces the system file. Check `podman info` instead of reading the file.
+> - The search list can come from several files. Check `podman info` instead of reading one file.
