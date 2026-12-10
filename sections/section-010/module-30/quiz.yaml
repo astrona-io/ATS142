@@ -1,4 +1,4 @@
-# Knowledge check for module 30. Contract: scripts/ci/question-bank.schema.json.
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
 # Keep question ids stable once published.
 schema_version: 1
 kind: question_bank
@@ -9,160 +9,141 @@ provenance: Original practice material written for this course; not official exa
 scope:
   type: module
   id: section-010/module-30
-  title: First Look Around
+  title: No Daemon And No Root
 placement:
   position: after
   reading: sections/section-010/module-30/course-100-summary.md
 questions:
-- id: ats142-010-03-q01
+- id: ats142-010-01-q04
   type: single_choice
   difficulty: beginner
-  learning_objective: Read the Podman version.
+  learning_objective: Explain how Podman starts a container without a daemon.
   source_readings:
-  - sections/section-010/module-30/course-010-version-and-info.md
-  prompt: Which command prints only the Podman client version, for example 6.1.3?
+  - sections/section-010/module-30/course-010-no-daemon.md
+  prompt: You run `podman run -d` and the container starts. Which process stays next to the container to keep its output and record its exit code?
   options:
   - id: a
-    text: podman version --format '{{.Client.Version}}'
-    explanation: Correct. The template picks one field.
+    text: A Podman daemon that runs as root.
+    explanation: Podman has no daemon.
   - id: b
-    text: podman version
-    explanation: This prints the whole version report.
+    text: conmon, the container monitor.
+    explanation: Correct. conmon stays alive next to each container.
   - id: c
-    text: podman info --version
-    explanation: This flag does not exist.
-  correct_option: a
-  explanation: --format with {{.Client.Version}} prints only the client version.
-- id: ats142-010-03-q02
-  type: single_choice
-  difficulty: beginner
-  learning_objective: Read the Podman version.
-  source_readings:
-  - sections/section-010/module-30/course-010-version-and-info.md
-  prompt: Why does `podman version` on Linux show no Server section?
-  options:
-  - id: a
-    text: Linux hides the Server section unless you use sudo.
-    explanation: sudo does not add a server section.
-  - id: b
-    text: The podman command does all the work itself; there is no daemon or virtual machine.
-    explanation: Correct.
-  - id: c
-    text: The server is turned off until you start it with systemctl.
-    explanation: Podman has no server to start.
+    text: The `podman run` process, which waits until the container stops.
+    explanation: With `-d`, `podman` exits as soon as the container runs.
   correct_option: b
-  explanation: On macOS and Windows the Server section describes Podman inside the podman machine virtual machine. Linux needs none.
-- id: ats142-010-03-q03
+  explanation: Podman prepares the container, the runtime creates it, and conmon stays to hold its output and exit code. Then `podman` exits.
+- id: ats142-010-01-q05
   type: single_choice
   difficulty: beginner
-  learning_objective: Find the storage folder.
+  learning_objective: Name the component that creates the container.
   source_readings:
-  - sections/section-010/module-30/course-010-version-and-info.md
-  prompt: Where does rootless Podman keep the images of the user student?
+  - sections/section-010/module-30/course-010-no-daemon.md
+  prompt: Which program asks the Linux kernel for the namespaces and control groups of a new container on Fedora?
   options:
   - id: a
-    text: /var/lib/containers/storage
-    explanation: That is root's store.
+    text: The container runtime, `crun`.
+    explanation: Correct. The OCI runtime creates the container.
   - id: b
-    text: /etc/containers
-    explanation: That folder holds configuration files.
+    text: systemd, the init system.
+    explanation: systemd can manage containers, but it does not create them.
   - id: c
-    text: /home/student/.local/share/containers/storage
-    explanation: Correct. The store is in the home directory of the user.
+    text: The registry that served the image.
+    explanation: A registry only stores and serves images.
+  correct_option: a
+  explanation: The OCI runtime (`crun` on Fedora, `runc` elsewhere) creates the namespaces and control groups and starts the container process.
+- id: ats142-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why rootless containers are safer.
+  source_readings:
+  - sections/section-010/module-30/course-020-no-root.md
+  prompt: A process runs as root inside a rootless container started by the user `student`. It breaks out of the container. Which rights does it have on the host?
+  options:
+  - id: a
+    text: Root rights, because it was root inside the container.
+    explanation: Root inside a rootless container maps to the normal user outside.
+  - id: b
+    text: The rights of `student`, because the user namespace maps container root to that user.
+    explanation: Correct. That is the point of rootless containers.
+  - id: c
+    text: No rights at all, because the host kills it at once.
+    explanation: The kernel does not kill it; it simply has only the user's rights.
+  correct_option: b
+  explanation: A user namespace maps user ID 0 inside the container to the user who started it, so a breakout gains only that user's rights.
+- id: ats142-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why rootless and rootful Podman show different containers.
+  source_readings:
+  - sections/section-010/module-30/course-020-no-root.md
+  prompt: You started a container as `student`. `podman ps` lists it, but `sudo podman ps` does not. Why?
+  options:
+  - id: a
+    text: The container crashed when `sudo` ran.
+    explanation: Running `sudo podman ps` does not touch the user's containers.
+  - id: b
+    text: Root needs `podman ps --all` to see other users' containers.
+    explanation: No flag shows another user's store.
+  - id: c
+    text: Each user has a separate store; root uses `/var/lib/containers/storage` and `student` uses `~/.local/share/containers/storage`.
+    explanation: Correct. Rootless and rootful Podman keep separate containers and images.
   correct_option: c
-  explanation: podman info --format '{{.Store.GraphRoot}}' prints the graph root of your store.
-- id: ats142-010-03-q04
+  explanation: Every user has their own Podman store, so the lists differ. Do not add `sudo` to find a rootless container.
+- id: ats142-010-03-q09
   type: single_choice
   difficulty: beginner
-  learning_objective: Find the search registries.
+  learning_objective: Explain why a root daemon is a risk.
   source_readings:
-  - sections/section-010/module-30/course-010-version-and-info.md
-  prompt: Which file sets the registries Podman searches for a short image name?
+  - sections/section-010/module-30/course-010-no-daemon.md
+  prompt: Why is a container tool that sends every request to one root daemon a security risk?
   options:
   - id: a
-    text: /etc/containers/registries.conf
-    explanation: Correct. The key is unqualified-search-registries.
+    text: Anyone who can send requests to the daemon can, in practice, act as root.
+    explanation: Correct.
   - id: b
-    text: /etc/containers/policy.json
-    explanation: That file sets image signature rules.
+    text: The daemon makes images larger.
+    explanation: A daemon does not change image size.
   - id: c
-    text: /etc/hosts
-    explanation: That file maps host names to addresses.
+    text: The daemon cannot pull images over HTTPS.
+    explanation: Daemons can pull over HTTPS.
   correct_option: a
-  explanation: unqualified-search-registries in registries.conf lists the registries in search order.
-- id: ats142-010-03-q05
-  type: single_choice
-  difficulty: intermediate
-  learning_objective: Find the search registries.
-  source_readings:
-  - sections/section-010/module-30/course-010-version-and-info.md
-  prompt: Why does this course always write full image names such as quay.io/podman/hello:latest?
-  options:
-  - id: a
-    text: Full names make the image smaller.
-    explanation: The name does not change the image.
-  - id: b
-    text: A short name can exist on several registries, so Podman would have to choose or ask.
-    explanation: Correct.
-  - id: c
-    text: Short names are not allowed by Podman.
-    explanation: Short names work; Podman resolves them with the search list.
-  correct_option: b
-  explanation: A full name says exactly which registry to use, so the result is the same on every machine.
-- id: ats142-010-03-q06
+  explanation: A root daemon does work for every client, so access to it is close to root access.
+- id: ats142-010-03-q10
   type: single_choice
   difficulty: beginner
-  learning_objective: Run and inspect a container.
+  learning_objective: Explain the fork and exec model.
   source_readings:
-  - sections/section-010/module-30/course-020-pull-run-and-clean-up.md
-  prompt: A container stopped a minute ago. How do you read what it printed?
+  - sections/section-010/module-30/course-010-no-daemon.md
+  prompt: Why can systemd manage Podman containers directly?
   options:
   - id: a
-    text: podman run <name>
-    explanation: This creates a new container.
+    text: Because Podman installs its own init system.
+    explanation: Podman does not replace systemd.
   - id: b
-    text: podman ps <name>
-    explanation: podman ps lists containers; it does not show their output.
+    text: Because the containers are children of normal processes, not of a separate daemon.
+    explanation: Correct. The fork and exec model makes this possible.
   - id: c
-    text: podman logs <name>
-    explanation: Correct. conmon saved the output.
-  correct_option: c
-  explanation: podman logs reads the saved output, also of stopped containers.
-- id: ats142-010-03-q07
-  type: single_choice
-  difficulty: intermediate
-  learning_objective: Clean up containers and images.
-  source_readings:
-  - sections/section-010/module-30/course-020-pull-run-and-clean-up.md
-  prompt: '`podman rmi quay.io/podman/hello:latest` fails because the image is in use. What do you do?'
-  options:
-  - id: a
-    text: Remove the container that uses it with podman rm, then run podman rmi again.
-    explanation: Correct.
-  - id: b
-    text: Run the command with sudo.
-    explanation: sudo works on root's store, not yours.
-  - id: c
-    text: Restart the Podman daemon.
-    explanation: There is no daemon.
-  correct_option: a
-  explanation: An image cannot be removed while a container, even a stopped one, uses it.
-- id: ats142-010-03-q08
+    text: Because Podman stores containers in the systemd journal.
+    explanation: The journal stores logs, not containers.
+  correct_option: b
+  explanation: Podman starts the runtime the way a shell starts a program, so containers fit into normal process management.
+- id: ats142-010-03-q11
   type: single_choice
   difficulty: beginner
-  learning_objective: Clean up containers and images.
+  learning_objective: Explain the limits of rootless containers.
   source_readings:
-  - sections/section-010/module-30/course-020-pull-run-and-clean-up.md
-  prompt: What does `podman run --rm` change?
+  - sections/section-010/module-30/course-020-no-root.md
+  prompt: A rootless container must accept web traffic. Which host port should you publish?
   options:
   - id: a
-    text: Podman runs the container as root.
-    explanation: --rm has nothing to do with root.
+    text: Port 80, because rootless Podman maps it automatically.
+    explanation: A normal user cannot open ports below 1024 by default.
   - id: b
-    text: Podman removes the container as soon as it stops.
+    text: A port above 1023, such as 8080.
     explanation: Correct.
   - id: c
-    text: Podman removes the image after the run.
-    explanation: The image stays.
+    text: No port, because rootless containers cannot accept traffic.
+    explanation: They can, on ports a normal user may open.
   correct_option: b
-  explanation: --rm saves the podman rm step for containers you do not need to keep.
+  explanation: By default, a normal user cannot open a host port below 1024. Publish a higher port instead.

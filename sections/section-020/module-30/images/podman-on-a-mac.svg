@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">Podman on a Mac</title>
+  <desc id="desc">On a Mac, the podman command, Docker tools through the Docker API socket, and Podman Desktop all talk over a connection to the Podman engine inside a Linux virtual machine that podman machine manages with libkrun. The containers run inside that virtual machine on its Linux kernel. Folders under /Users are shared into the virtual machine, and published ports are forwarded back to the Mac.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; }
+    .box, .ask, .ok, .blue { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .small { font-size: 12px; fill: #52606d; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="frame" x="20" y="20" width="820" height="290" rx="10"/>
+  <text x="35" y="42" class="label">Your Mac (macOS)</text>
+  <rect class="ask" x="45" y="60" width="200" height="50" rx="8"/>
+  <text x="145" y="90" text-anchor="middle" class="code">podman</text>
+  <rect class="ask" x="45" y="125" width="200" height="50" rx="8"/>
+  <text x="145" y="148" text-anchor="middle">Docker tools</text>
+  <text x="145" y="166" text-anchor="middle" class="small">through the API socket</text>
+  <rect class="ask" x="45" y="190" width="200" height="50" rx="8"/>
+  <text x="145" y="220" text-anchor="middle">Podman Desktop</text>
+  <path class="line" d="M245 85 H330 V150 H368" marker-end="url(#arrow)"/>
+  <path class="line" d="M245 150 H368" marker-end="url(#arrow)"/>
+  <path class="line" d="M245 215 H330 V150" />
+  <text x="300" y="270" text-anchor="middle" class="small">files under /Users are shared;</text>
+  <text x="300" y="288" text-anchor="middle" class="small">published ports reach localhost</text>
+  <rect class="frame" x="370" y="55" width="450" height="240" rx="8"/>
+  <text x="385" y="76" class="label">podman machine VM (libkrun by default)</text>
+  <rect class="ok" x="395" y="90" width="180" height="50" rx="8"/>
+  <text x="485" y="120" text-anchor="middle">Podman engine</text>
+  <path class="okline" d="M575 115 H620" marker-end="url(#arrowok)"/>
+  <rect class="box" x="622" y="90" width="85" height="50" rx="8"/><text x="664" y="120" text-anchor="middle">container</text>
+  <rect class="box" x="717" y="90" width="85" height="50" rx="8"/><text x="759" y="120" text-anchor="middle">container</text>
+  <rect class="blue" x="395" y="220" width="407" height="50" rx="8"/>
+  <text x="598" y="250" text-anchor="middle">Linux kernel of the virtual machine</text>
+  <text x="598" y="185" text-anchor="middle" class="small">Fedora CoreOS image, started with podman machine start</text>
+</svg>

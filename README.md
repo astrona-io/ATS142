@@ -6,32 +6,39 @@
 
 # Podman Fundamentals - Meet Podman (ATS142)
 
-Learn what Podman is, install it and take a first look around. This course is the first domain of Podman Fundamentals, the Astrona training path ATP027, and is 10% of the path. It is an Astrona course, not a certification.
+Learn what Podman is and where it comes from, install it on Linux, macOS and Windows, and take a first look around. This course is the first domain of Podman Fundamentals, the Astrona training path ATP027, and is 10% of the path. It is an Astrona course, not a certification.
 
 You read how each idea works, try it in your own playground, and then prove it in a graded lab. Take the course on [Astrona](https://astrona.io/courses/podman).
 
 ## What you will learn
 
-**What is Podman?** Containers and images, and what makes Podman different: no daemon and no root.
+**What Is Podman.** The ideas behind Podman, before you install it.
 
 - Containers And Images
+- Where Podman Comes From
 - No Daemon And No Root
+- The Containers Tool Family
+- Podman And Docker
 - Podman On Every System
 
-**Install Podman.** Install Podman on Fedora, check the rootless setup and run a first container, then see the install on other Linux distributions, macOS and Windows.
+**Install Podman.** Install Podman on Linux, macOS and Windows, and meet Podman Desktop.
 
-- Install Podman On Fedora
-- Podman On Other Systems
+- Install On Fedora
+- Install On Debian And Ubuntu
+- Install On macOS
+- Install On Windows
+- Podman Desktop
 
-**First look around.** Read the version and the host report, find your store and the search registries, and follow one image from pull to removal.
+**First Look Around.** Read what Podman reports about itself, change its settings and find help.
 
-- Version And Info
-- Pull, Run And Clean Up
+- Version, Info And A First Image
+- Configuration Files
+- Getting Help And Housekeeping
 
 ## How the course works
 
 - **Reading pages** explain one idea at a time, with real commands and output.
-- **Playgrounds** are private, ungraded Fedora Linux virtual machines (QEMU) with SELinux enforcing, for following along as the normal user `student`.
+- **Playgrounds** are private, ungraded Linux virtual machines (QEMU), Fedora with SELinux enforcing for most modules and Ubuntu for the Ubuntu install, for following along as the normal user `student`.
 - **Labs** give you a short task in a fresh virtual machine and grade the result.
 - **Knowledge checks** close each module with a short quiz, and a final quiz closes the course.
 

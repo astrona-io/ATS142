@@ -1,0 +1,149 @@
+# Knowledge check for section 030, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-030-03
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-030/module-30
+  title: Getting Help And Housekeeping
+placement:
+  position: after
+  reading: sections/section-030/module-30/course-100-summary.md
+questions:
+- id: ats142-030-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find commands and options with --help and the man pages.
+  source_readings:
+  - sections/section-030/module-30/course-010-find-help.md
+  prompt: Which command lists the options of `podman ps`?
+  options:
+  - id: a
+    text: podman ps --help
+    explanation: Correct.
+  - id: b
+    text: podman help --ps
+    explanation: There is no such option.
+  - id: c
+    text: man podman ps
+    explanation: With a space, man opens two pages.
+  correct_option: a
+  explanation: Every command and subcommand takes --help.
+- id: ats142-030-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find commands and options with --help and the man pages.
+  source_readings:
+  - sections/section-030/module-30/course-010-find-help.md
+  prompt: Which command opens the manual page of `podman run`?
+  options:
+  - id: a
+    text: man podman run
+    explanation: That opens the pages podman and run.
+  - id: b
+    text: man podman-run
+    explanation: Correct. Man page names use dashes.
+  - id: c
+    text: podman run --man
+    explanation: There is no such option.
+  correct_option: b
+  explanation: The man page name is the command with dashes.
+- id: ats142-030-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose the right kind of help for a question.
+  source_readings:
+  - sections/section-030/module-30/course-010-find-help.md
+  prompt: Which help source always matches the Podman version you run?
+  options:
+  - id: a
+    text: A blog post found online.
+    explanation: It may be for another version.
+  - id: b
+    text: The --help text and the local man pages.
+    explanation: Correct.
+  - id: c
+    text: The newest pages on the Podman website.
+    explanation: They may describe a newer version.
+  correct_option: b
+  explanation: Local help comes with the installed Podman.
+- id: ats142-030-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the main podman system commands.
+  source_readings:
+  - sections/section-030/module-30/course-020-system-and-events.md
+  prompt: Which command shows how much disk space images, containers and volumes use?
+  options:
+  - id: a
+    text: podman system df
+    explanation: Correct.
+  - id: b
+    text: podman system migrate
+    explanation: It updates containers after settings change.
+  - id: c
+    text: podman system connection list
+    explanation: It lists remote engines.
+  correct_option: a
+  explanation: podman system df reports disk use.
+- id: ats142-030-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read past events with podman events.
+  source_readings:
+  - sections/section-030/module-30/course-020-system-and-events.md
+  prompt: '`podman events` prints a few lines and then seems to hang. What is going on?'
+  options:
+  - id: a
+    text: Podman crashed.
+    explanation: It is waiting, not crashed.
+  - id: b
+    text: It waits for new events; add --stream=false to print past events and stop.
+    explanation: Correct.
+  - id: c
+    text: The event logger is none.
+    explanation: With none, it would print nothing.
+  correct_option: b
+  explanation: podman events streams by default.
+- id: ats142-030-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read past events with podman events.
+  source_readings:
+  - sections/section-030/module-30/course-020-system-and-events.md
+  prompt: Which command prints only the died events of the last ten minutes and stops?
+  options:
+  - id: a
+    text: podman events --since 10m --filter event=died --stream=false
+    explanation: Correct.
+  - id: b
+    text: podman logs --since 10m
+    explanation: That prints container output, not events.
+  - id: c
+    text: podman ps -a --filter status=exited
+    explanation: That lists containers, not events.
+  correct_option: a
+  explanation: --since, --filter and --stream=false narrow and stop the list.
+- id: ats142-030-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the event logger.
+  source_readings:
+  - sections/section-030/module-30/course-020-system-and-events.md
+  prompt: Which setting decides where Podman writes events?
+  options:
+  - id: a
+    text: events_logger in the [engine] table of containers.conf
+    explanation: Correct.
+  - id: b
+    text: unqualified-search-registries in registries.conf
+    explanation: That sets search registries.
+  - id: c
+    text: graphroot in storage.conf
+    explanation: That sets the store folder.
+  correct_option: a
+  explanation: events_logger is journald, file or none.

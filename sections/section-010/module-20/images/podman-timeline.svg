@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 540" width="820" height="540" role="img" aria-labelledby="title desc">
+  <title id="title">Podman timeline from 2017 to 2026</title>
+  <desc id="desc">A vertical timeline. November 2017: kpod moves out of CRI-O into the new libpod repository. February 2018: the tool is called Podman and has its first tagged release. January 2019: Podman 1.0. May 2019: Red Hat Enterprise Linux 8 ships Podman, Buildah and Skopeo. June 2020: Podman 2.0 with the REST API, and the repository is renamed podman. February 2021: Podman 3.0 with Docker Compose support. February 2022: Podman 4.0 with Netavark and the WSL machine provider. March 2024: Podman 5.0 with pasta and applehv. January 2025: Podman Container Tools and Podman Desktop join the CNCF Sandbox. June 2026: Podman 6.0 uses libkrun on macOS and the repositories move to an organization owned by the CNCF.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; }
+    .box, .ok, .blue { stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; fill: #52606d; }
+    .small { font-size: 12px; fill: #52606d; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 2; }
+  </style>
+  <rect class="box" x="0" y="0" width="820" height="540" rx="10" style="stroke: none"/>
+  <text x="410" y="36" text-anchor="middle" class="strong">From kpod to a CNCF project</text>
+  <line class="line" x1="150" y1="60" x2="150" y2="494"/>
+  <text x="130" y="75" text-anchor="end" class="date">Nov 2017</text>
+  <circle class="box" cx="150" cy="70" r="7"/>
+  <rect class="box" x="175" y="52" width="620" height="38" rx="6"/>
+  <text x="190" y="69" class="strong">kpod leaves CRI-O</text>
+  <text x="190" y="84" class="small">new repository libpod</text>
+  <text x="130" y="121" text-anchor="end" class="date">Feb 2018</text>
+  <circle class="box" cx="150" cy="116" r="7"/>
+  <rect class="box" x="175" y="98" width="620" height="38" rx="6"/>
+  <text x="190" y="115" class="strong">Podman, the pod manager</text>
+  <text x="190" y="130" class="small">first tagged release, 0.2.1</text>
+  <text x="130" y="167" text-anchor="end" class="date">Jan 2019</text>
+  <circle class="ok" cx="150" cy="162" r="7"/>
+  <rect class="ok" x="175" y="144" width="620" height="38" rx="6"/>
+  <text x="190" y="161" class="strong">Podman 1.0</text>
+  <text x="190" y="176" class="small">daemonless, rootless for most commands</text>
+  <text x="130" y="213" text-anchor="end" class="date">May 2019</text>
+  <circle class="box" cx="150" cy="208" r="7"/>
+  <rect class="box" x="175" y="190" width="620" height="38" rx="6"/>
+  <text x="190" y="207" class="strong">Red Hat Enterprise Linux 8</text>
+  <text x="190" y="222" class="small">ships Podman, Buildah and Skopeo</text>
+  <text x="130" y="259" text-anchor="end" class="date">Jun 2020</text>
+  <circle class="box" cx="150" cy="254" r="7"/>
+  <rect class="box" x="175" y="236" width="620" height="38" rx="6"/>
+  <text x="190" y="253" class="strong">Podman 2.0</text>
+  <text x="190" y="268" class="small">REST API, remote client; repository renamed podman</text>
+  <text x="130" y="305" text-anchor="end" class="date">Feb 2021</text>
+  <circle class="box" cx="150" cy="300" r="7"/>
+  <rect class="box" x="175" y="282" width="620" height="38" rx="6"/>
+  <text x="190" y="299" class="strong">Podman 3.0</text>
+  <text x="190" y="314" class="small">first Docker Compose support</text>
+  <text x="130" y="351" text-anchor="end" class="date">Feb 2022</text>
+  <circle class="box" cx="150" cy="346" r="7"/>
+  <rect class="box" x="175" y="328" width="620" height="38" rx="6"/>
+  <text x="190" y="345" class="strong">Podman 4.0</text>
+  <text x="190" y="360" class="small">Netavark networks, WSL machine provider</text>
+  <text x="130" y="397" text-anchor="end" class="date">Mar 2024</text>
+  <circle class="box" cx="150" cy="392" r="7"/>
+  <rect class="box" x="175" y="374" width="620" height="38" rx="6"/>
+  <text x="190" y="391" class="strong">Podman 5.0</text>
+  <text x="190" y="406" class="small">pasta for rootless networks, applehv on macOS</text>
+  <text x="130" y="443" text-anchor="end" class="date">Jan 2025</text>
+  <circle class="blue" cx="150" cy="438" r="7"/>
+  <rect class="blue" x="175" y="420" width="620" height="38" rx="6"/>
+  <text x="190" y="437" class="strong">CNCF Sandbox</text>
+  <text x="190" y="452" class="small">Podman Container Tools and Podman Desktop accepted</text>
+  <text x="130" y="489" text-anchor="end" class="date">Jun 2026</text>
+  <circle class="ok" cx="150" cy="484" r="7"/>
+  <rect class="ok" x="175" y="466" width="620" height="38" rx="6"/>
+  <text x="190" y="483" class="strong">Podman 6.0</text>
+  <text x="190" y="498" class="small">libkrun on macOS, repositories in a CNCF-owned organization</text>
+</svg>

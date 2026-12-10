@@ -1,0 +1,130 @@
+# Knowledge check for section 020, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats142-020-04
+course_id: ATS142
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-020/module-40
+  title: Install On Windows
+placement:
+  position: after
+  reading: sections/section-020/module-40/course-100-summary.md
+questions:
+- id: ats142-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create, start, check and update a Podman machine on Windows.
+  source_readings:
+  - sections/section-020/module-40/course-020-podman-machine-on-windows.md
+  prompt: After a restart of a Windows computer, `podman run` fails to connect. What is missing?
+  options:
+  - id: a
+    text: podman machine init must run again.
+    explanation: init is needed only once.
+  - id: b
+    text: The Podman machine is stopped; run podman machine start.
+    explanation: Correct. The machine must be started after each restart.
+  - id: c
+    text: Podman must be installed again.
+    explanation: The installation stays.
+  correct_option: b
+  explanation: podman machine init runs once; podman machine start runs after every restart.
+- id: ats142-020-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare the WSL 2 and Hyper-V providers.
+  source_readings:
+  - sections/section-020/module-40/course-010-install-podman-on-windows.md
+  prompt: You use Windows 11 Home. Which provider can Podman use?
+  options:
+  - id: a
+    text: Hyper-V
+    explanation: Hyper-V needs Pro, Enterprise or Education.
+  - id: b
+    text: WSL 2
+    explanation: Correct. It works on every edition of Windows 11.
+  - id: c
+    text: Neither; Podman needs Windows Server.
+    explanation: Podman runs on Windows 11.
+  correct_option: b
+  explanation: WSL 2 is the default provider and works on every edition.
+- id: ats142-020-04-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Prepare Windows for Podman.
+  source_readings:
+  - sections/section-020/module-40/course-010-install-podman-on-windows.md
+  prompt: '`podman machine init` fails because WSL is missing. What do you run first?'
+  options:
+  - id: a
+    text: wsl --install in an administrator PowerShell, then restart Windows.
+    explanation: Correct. The Podman installer does not install WSL.
+  - id: b
+    text: podman machine start
+    explanation: There is no machine yet.
+  - id: c
+    text: winget install RedHat.Podman
+    explanation: Podman is already installed; WSL is missing.
+  correct_option: a
+  explanation: Prepare WSL before you create a machine.
+- id: ats142-020-04-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install Podman with the official installer or with winget.
+  source_readings:
+  - sections/section-020/module-40/course-010-install-podman-on-windows.md
+  prompt: Which install scope of the Podman installer needs no administrator rights?
+  options:
+  - id: a
+    text: For all users
+    explanation: That installs to %PROGRAMFILES% and needs administrator rights.
+  - id: b
+    text: Just for you
+    explanation: Correct. It installs to %LOCALAPPDATA%\Programs\Podman.
+  - id: c
+    text: Both need administrator rights.
+    explanation: The per-user scope does not.
+  correct_option: b
+  explanation: The default per-user scope needs no administrator rights.
+- id: ats142-020-04-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Make Docker tools work with the machine on Windows.
+  source_readings:
+  - sections/section-020/module-40/course-020-podman-machine-on-windows.md
+  prompt: Docker Desktop holds the docker_engine pipe. How do you point a Docker tool at Podman?
+  options:
+  - id: a
+    text: Set DOCKER_HOST to npipe:////./pipe/podman-machine-default.
+    explanation: Correct.
+  - id: b
+    text: Set DOCKER_HOST to unix:///var/run/docker.sock.
+    explanation: Windows tools use named pipes here.
+  - id: c
+    text: Run podman machine set --rootful.
+    explanation: That changes rootful mode, not the pipe.
+  correct_option: a
+  explanation: Each Podman machine has its own named pipe.
+- id: ats142-020-04-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create, start, check and update a Podman machine on Windows.
+  source_readings:
+  - sections/section-020/module-40/course-020-podman-machine-on-windows.md
+  prompt: How do you update the Linux system of a WSL Podman machine?
+  options:
+  - id: a
+    text: podman machine os upgrade
+    explanation: It does not work for WSL machines.
+  - id: b
+    text: podman machine ssh sudo dnf upgrade -y
+    explanation: Correct.
+  - id: c
+    text: wsl --update
+    explanation: That updates WSL itself, not the machine.
+  correct_option: b
+  explanation: For WSL machines, update the Linux system with its own package manager.

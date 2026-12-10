@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Podman Desktop and the podman command share one engine</title>
+  <desc id="desc">Podman Desktop and the podman command both talk to the same Podman engine. On Linux the engine runs on the computer itself; on macOS and Windows it runs inside the Podman machine. A container started in one tool shows up in the other. Extensions add more tools to Podman Desktop, such as Compose, Kind and Minikube.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; }
+    .box, .ask, .ok, .blue { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .small { font-size: 12px; fill: #52606d; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="ask" x="40" y="40" width="230" height="110" rx="8"/>
+  <text x="155" y="70" text-anchor="middle">Podman Desktop</text>
+  <rect class="box" x="58" y="88" width="62" height="44" rx="6"/><text x="89" y="114" text-anchor="middle" class="small">Compose</text>
+  <rect class="box" x="125" y="88" width="62" height="44" rx="6"/><text x="156" y="114" text-anchor="middle" class="small">Kind</text>
+  <rect class="box" x="192" y="88" width="62" height="44" rx="6"/><text x="223" y="114" text-anchor="middle" class="small">Minikube</text>
+  <text x="155" y="168" text-anchor="middle" class="small">extensions add tools</text>
+  <rect class="ask" x="40" y="200" width="230" height="56" rx="8"/>
+  <text x="155" y="233" text-anchor="middle" class="code">podman</text>
+  <path class="line" d="M270 95 H360 V150 H408" marker-end="url(#arrow)"/>
+  <path class="line" d="M270 228 H360 V150" />
+  <text x="340" y="282" text-anchor="middle" class="small">same connection, same engine</text>
+  <rect class="frame" x="410" y="30" width="420" height="250" rx="8"/>
+  <text x="425" y="52" class="label">Linux host, or the Podman machine on macOS and Windows</text>
+  <rect class="ok" x="435" y="120" width="160" height="60" rx="8"/>
+  <text x="515" y="155" text-anchor="middle">Podman engine</text>
+  <path class="okline" d="M595 150 H640" marker-end="url(#arrowok)"/>
+  <rect class="box" x="642" y="75" width="165" height="40" rx="8"/><text x="724" y="100" text-anchor="middle">containers</text>
+  <rect class="box" x="642" y="130" width="165" height="40" rx="8"/><text x="724" y="155" text-anchor="middle">images and volumes</text>
+  <rect class="box" x="642" y="185" width="165" height="40" rx="8"/><text x="724" y="210" text-anchor="middle">pods</text>
+</svg>
