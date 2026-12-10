@@ -245,8 +245,8 @@ write_file 0755 bootstrap/setup.sh <<'ASTRONA_LAB_FILE'
 #!/usr/bin/env bash
 # Lab: Fedora 45 with the pinned Podman and a systemd user session for
 # student. student has no Podman settings files of its own yet, so its
-# rootless Podman uses the system files in /etc/containers and
-# /usr/share/containers.
+# rootless Podman uses the system files in /usr/share/containers (and
+# /etc/containers, which is empty on Fedora 45).
 set -euo pipefail
 lab="ats-142-lab-030-02-01"
 if [[ "$(cat /etc/astrona-lab 2>/dev/null)" != "$lab" ]]; then
@@ -257,12 +257,17 @@ source "$(dirname "$0")/helpers.sh"
 install_podman
 enable_linger
 preload_image "$IMAGE_HELLO" "$IMAGE_BUSYBOX"
-as_student rm -f /home/student/.config/containers/registries.conf /home/student/.config/containers/containers.conf
+as_student rm -rf /home/student/.config/containers/registries.conf /home/student/.config/containers/containers.conf \
+  /home/student/.config/containers/registries.conf.d /home/student/.config/containers/containers.conf.d
 ASTRONA_LAB_FILE
 write_file 0755 solution/apply.sh <<'ASTRONA_LAB_FILE'
 #!/usr/bin/env bash
-# Reference solution: a user registries.conf that searches only quay.io and
-# blocks docker.io, and a user containers.conf that logs events to a file.
+# Reference solution: a user registries.conf.d drop-in that searches only
+# quay.io and blocks docker.io, and a user containers.conf.d drop-in that
+# logs events to a file. Fedora 45 sets the search list in the system drop-in
+# /usr/share/containers/registries.conf.d/00-vendor.conf, which Podman reads
+# after any registries.conf, so the user setting must be a drop-in whose name
+# sorts after 00-vendor.conf.
 set -euo pipefail
 lab="ats-142-lab-030-02-01"
 if [[ "$(cat /etc/astrona-lab 2>/dev/null)" != "$lab" ]]; then
@@ -270,14 +275,14 @@ if [[ "$(cat /etc/astrona-lab 2>/dev/null)" != "$lab" ]]; then
   exit 1
 fi
 source "$(dirname "$0")/../bootstrap/helpers.sh"
-write_student_file .config/containers/registries.conf <<'TOML'
+write_student_file .config/containers/registries.conf.d/50-probe.conf <<'TOML'
 unqualified-search-registries = ["quay.io"]
 
 [[registry]]
 location = "docker.io"
 blocked = true
 TOML
-write_student_file .config/containers/containers.conf <<'TOML'
+write_student_file .config/containers/containers.conf.d/50-probe.conf <<'TOML'
 [engine]
 events_logger = "file"
 TOML
@@ -448,8 +453,10 @@ write_file 0644 testing/live.py <<'ASTRONA_LAB_FILE'
 import json
 
 
-def user_settings(name):
-    return user_file('.config/containers/' + name)
+def user_settings(key):
+    """Fail unless a settings file of student's under ~/.config/containers sets key."""
+    found = command(['sudo', '-n', 'grep', '-rlE', '^[[:space:]]*' + key, str(user_home() / '.config/containers')], success=False)
+    assert found.returncode == 0, f'No settings file in ~/.config/containers sets {key}'
 
 
 def registries(run):
@@ -457,14 +464,14 @@ def registries(run):
 
 
 if wants('search-registries'):
-    assert 'unqualified-search-registries' in user_settings('registries.conf'), '~/.config/containers/registries.conf does not set unqualified-search-registries'
+    user_settings('unqualified-search-registries')
     found = registries(podman).get('search')
     debug = command(['sh', '-c', 'ls -l /etc/containers /etc/containers/registries.conf.d /usr/share/containers /usr/share/containers/registries.conf.d; grep -rn unqualified /etc/containers /usr/share/containers; rpm -q containers-common'], success=False)
     assert found == ['quay.io'], f"student's Podman must search only quay.io (DEBUG {found} {debug.stdout} {debug.stderr})"
     assert registries(root_podman).get('search') != ['quay.io'], "Root's search registries changed; edit only student's own file"
 
 if wants('blocked-docker-io'):
-    user_settings('registries.conf')
+    user_settings('blocked')
     entry = registries(podman).get('docker.io') or {}
     assert entry.get('Blocked') is True, "student's Podman does not block docker.io"
     pull = podman('pull', '--quiet', 'docker.io/library/busybox:1.37.0', success=False, timeout=60)
@@ -472,7 +479,10 @@ if wants('blocked-docker-io'):
     assert (registries(root_podman).get('docker.io') or {}).get('Blocked') is not True, "Root's Podman blocks docker.io; edit only student's own file"
 
 if wants('events-logger'):
-    assert 'events_logger' in user_settings('containers.conf'), '~/.config/containers/containers.conf does not set events_logger'
+    user_settings('events_logger')
+    found = podman('info', '--format', '{{.Host.EventLogger}}').stdout.strip()
+    debug = command(['sh', '-c', 'head -50 /usr/share/containers/*.conf.d/* /usr/share/containers/registries.conf.d/00-vendor.conf; ls -la /etc/containers/containers.conf.d /usr/share/containers/containers.conf.d'], success=False)
+    assert found == 'file', f'DEBUG {found} {debug.stdout} {debug.stderr}'
     assert podman('info', '--format', '{{.Host.EventLogger}}').stdout.strip() == 'file', "student's Podman must write events to a file"
     assert root_podman('info', '--format', '{{.Host.EventLogger}}').stdout.strip() != 'file', "Root's event logger changed; edit only student's own file"
 ASTRONA_LAB_FILE

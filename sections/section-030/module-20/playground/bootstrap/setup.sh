@@ -12,4 +12,5 @@ source "$(dirname "$0")/helpers.sh"
 install_podman
 enable_linger
 preload_image "$IMAGE_HELLO" "$IMAGE_BUSYBOX"
-as_student rm -f /home/student/.config/containers/registries.conf /home/student/.config/containers/containers.conf
+as_student rm -rf /home/student/.config/containers/registries.conf /home/student/.config/containers/containers.conf \
+  /home/student/.config/containers/registries.conf.d /home/student/.config/containers/containers.conf.d
